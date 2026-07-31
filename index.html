@@ -504,28 +504,6 @@ footer a:hover{color:var(--ouro)}
 .cd-lei .cd-link{font-family:var(--dado); font-size:.7rem; letter-spacing:.05em; text-transform:uppercase; color:var(--agua); display:inline-flex; align-items:center; gap:5px}
 .cd-lei .cd-link svg{width:11px; height:11px; transition:transform .25s ease}
 .cd-lei:hover .cd-link svg{transform:translate(2px,-2px)}
-
-/* ===== MAPA 3D DOS CACIQUES ===== */
-.mapa3d-wrap{position:relative; width:100%; height:560px; border-radius:28px; overflow:hidden; margin-top:54px; background:linear-gradient(160deg,var(--mata-2),var(--mata))}
-#mapa3d-canvas{width:100%; height:100%; display:block; cursor:grab}
-#mapa3d-canvas:active{cursor:grabbing}
-.mapa3d-legenda{
-  position:absolute; left:22px; bottom:22px; z-index:3; background:rgba(16,35,28,.72); backdrop-filter:blur(8px);
-  border-radius:16px; padding:14px 18px; color:var(--areia); max-width:260px; pointer-events:none;
-}
-.mapa3d-legenda strong{font-family:var(--disp); font-size:.92rem; display:block; margin-bottom:3px}
-.mapa3d-legenda span{font-size:.76rem; color:rgba(242,233,216,.72); line-height:1.5}
-.mapa3d-dica{
-  position:absolute; top:22px; right:22px; z-index:3; font-family:var(--dado); font-size:.64rem; letter-spacing:.06em;
-  text-transform:uppercase; color:rgba(242,233,216,.75); background:rgba(16,35,28,.55); padding:7px 14px; border-radius:20px;
-}
-.mapa3d-tooltip{
-  position:absolute; z-index:4; pointer-events:none; background:var(--marfim); color:var(--carvao);
-  padding:8px 14px; border-radius:10px; font-size:.8rem; font-weight:700; box-shadow:0 10px 24px rgba(0,0,0,.25);
-  opacity:0; transition:opacity .2s ease; transform:translate(-50%,-130%); white-space:nowrap;
-}
-.mapa3d-tooltip small{display:block; font-weight:400; font-size:.7rem; color:var(--carvao-suave); margin-top:2px}
-@media (max-width:640px){ .mapa3d-wrap{height:440px} .mapa3d-legenda{max-width:200px; font-size:.9em} }
 </style>
 </head>
 <body>
@@ -550,7 +528,6 @@ footer a:hover{color:var(--ouro)}
     <a href="#sobre">O Fórum</a>
     <a href="#roda">A Diretoria</a>
     <a href="#objetivos">Objetivos</a>
-    <a href="#mapa">Mapa</a>
     <a href="#historia">História</a>
     <a href="#irmas">Rede</a>
     <a href="#documentos">Documentos</a>
@@ -756,24 +733,6 @@ footer a:hover{color:var(--ouro)}
         <h3>Trabalho e autonomia</h3>
         <p>Captação de recursos técnicos e financeiros priorizando qualificação e resgate da autonomia econômica dos povos indígenas de Mato Grosso do Sul.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<div class="zig zig-indigena" aria-hidden="true"><svg viewBox="0 0 640 26" preserveAspectRatio="none"><path d="M0,13 L20,2 L40,24 L60,2 L80,24 L100,2 L120,24 L140,2 L160,24 L180,2 L200,24 L220,2 L240,24 L260,2 L280,24 L300,2 L320,24 L340,2 L360,24 L380,2 L400,24 L420,2 L440,24 L460,2 L480,24 L500,2 L520,24 L540,2 L560,24 L580,2 L600,24 L620,2 L640,24"/></svg></div>
-<section class="sec sec-alt" id="mapa">
-  <div class="wrap">
-    <p class="rotulo reveal">Onde estamos</p>
-    <h2 class="titulo-sec reveal">O território em três dimensões.</h2>
-    <p class="lead reveal">Um recorte real do contorno de Mato Grosso do Sul, em três dimensões, com os municípios onde vivem os caciques e lideranças que hoje compõem a Diretoria e o Conselho Fiscal do FOCAMS. Arraste para girar, use a roda do mouse para aproximar.</p>
-    <div class="mapa3d-wrap reveal">
-      <canvas id="mapa3d-canvas" aria-label="Mapa tridimensional de Mato Grosso do Sul com as localidades das lideranças do FOCAMS"></canvas>
-      <div class="mapa3d-dica">⟲ arraste · ⤢ zoom</div>
-      <div class="mapa3d-legenda">
-        <strong>Território FOCAMS</strong>
-        <span>Cada ponto dourado marca o município de uma liderança da atual Diretoria Executiva ou do Conselho Fiscal.</span>
-      </div>
-      <div class="mapa3d-tooltip" id="mapa3dTooltip"></div>
     </div>
   </div>
 </section>
@@ -1358,148 +1317,7 @@ footer a:hover{color:var(--ouro)}
     ativarCategoria('terra');
   })();
 
-  /* ---- Mapa 3D de Mato Grosso do Sul com as liderancas do FOCAMS ---- */
-  if (window.THREE){
-    (function(){
-      var wrap = document.querySelector('.mapa3d-wrap');
-      var canvasEl = document.getElementById('mapa3d-canvas');
-      var tooltip = document.getElementById('mapa3dTooltip');
-      if (!wrap || !canvasEl) return;
-
-      var msPathD = "M448.5,197.5 L449.3,198.9 L447.9,200.8 L450.0,205.0 L446.6,205.8 L443.6,213.6 L446.0,223.5 L444.9,226.7 L445.9,233.6 L442.9,241.8 L439.3,245.2 L428.0,248.7 L419.7,260.6 L415.2,264.3 L412.7,271.1 L413.5,281.0 L411.0,283.2 L407.9,283.7 L404.5,290.5 L400.0,292.4 L399.8,295.9 L401.5,299.8 L400.8,303.7 L395.2,312.9 L390.0,313.1 L388.6,315.0 L388.3,316.8 L390.9,320.9 L389.5,324.9 L385.1,328.0 L383.5,332.2 L377.3,338.2 L373.7,346.8 L368.0,352.9 L354.4,360.1 L348.5,365.6 L341.1,368.5 L336.8,372.1 L335.5,375.7 L331.6,380.9 L322.5,384.4 L312.4,390.7 L309.2,394.2 L307.8,396.8 L307.7,403.9 L302.7,414.7 L300.6,417.8 L289.5,422.7 L284.6,439.7 L283.4,449.9 L273.5,456.9 L271.8,453.4 L269.9,453.3 L266.9,450.7 L265.7,447.7 L262.3,446.0 L258.7,445.9 L257.8,444.0 L256.6,444.6 L253.4,442.4 L251.6,445.3 L248.7,444.9 L244.7,446.4 L244.0,447.7 L242.2,447.1 L240.1,448.6 L239.9,450.7 L236.2,450.5 L233.0,452.5 L230.5,450.9 L223.3,452.9 L219.8,450.8 L218.1,452.7 L214.2,450.7 L212.9,448.3 L213.3,437.1 L211.9,436.9 L210.9,432.9 L208.0,432.0 L208.6,428.7 L206.7,424.0 L209.6,418.0 L207.0,414.8 L207.1,412.5 L208.7,411.4 L207.5,409.2 L208.7,407.9 L207.7,405.7 L204.8,405.5 L201.2,388.6 L201.9,385.3 L203.8,383.9 L203.9,377.9 L196.9,368.9 L197.2,362.8 L194.8,362.6 L191.4,356.7 L172.7,356.4 L171.1,354.1 L167.1,353.1 L164.6,350.4 L163.1,345.0 L157.3,346.2 L154.4,351.9 L150.1,354.6 L150.4,355.6 L146.8,353.1 L145.9,355.5 L144.6,354.1 L143.0,355.4 L142.0,354.5 L141.4,356.8 L139.5,357.8 L137.3,354.7 L136.2,355.8 L131.4,353.4 L127.0,354.9 L125.4,354.3 L125.7,353.6 L121.7,354.0 L120.8,352.8 L118.6,354.9 L115.9,353.1 L114.5,354.5 L111.7,353.8 L111.0,352.3 L107.7,351.4 L101.0,350.7 L99.1,346.2 L94.2,346.0 L92.6,346.6 L92.3,348.5 L90.4,347.9 L89.1,349.3 L87.8,347.6 L84.9,348.2 L82.7,347.7 L82.0,345.7 L79.5,345.8 L78.6,342.7 L80.5,341.4 L82.1,336.5 L81.5,335.3 L83.4,334.1 L80.4,332.3 L83.3,329.2 L83.5,327.9 L81.6,326.4 L84.9,323.4 L82.3,321.3 L81.9,319.6 L83.3,317.9 L81.0,316.4 L80.5,314.3 L86.4,303.8 L86.5,302.7 L82.9,300.5 L86.6,297.1 L86.0,292.6 L86.9,290.4 L85.7,287.1 L88.4,283.7 L88.3,281.6 L85.9,281.8 L84.4,279.5 L82.5,279.1 L86.1,275.1 L84.5,273.2 L80.9,273.0 L82.3,270.6 L86.0,270.3 L83.0,266.0 L81.2,268.2 L79.6,268.1 L80.3,264.8 L78.1,263.1 L78.9,260.9 L77.8,257.5 L78.9,253.2 L74.4,249.6 L73.8,243.1 L70.3,243.5 L70.3,241.3 L72.4,239.7 L70.0,238.4 L74.1,234.8 L76.2,234.7 L77.4,232.1 L79.6,232.0 L80.9,230.0 L83.8,231.1 L86.2,227.1 L71.9,215.2 L90.1,174.6 L94.0,174.5 L94.8,173.3 L93.5,171.4 L93.5,167.1 L91.0,167.1 L102.0,130.1 L107.4,129.6 L101.1,124.1 L99.8,119.3 L93.4,107.0 L95.4,107.0 L95.4,105.9 L93.5,103.9 L94.0,101.5 L90.6,97.4 L89.5,92.0 L91.8,92.3 L93.0,90.3 L96.1,98.3 L95.3,100.7 L97.6,100.8 L99.6,105.7 L101.0,105.5 L103.2,108.5 L106.2,108.8 L107.5,111.2 L107.8,109.6 L111.4,106.9 L119.0,106.2 L118.0,105.1 L123.5,103.6 L125.2,104.4 L128.9,101.6 L133.4,94.9 L132.2,94.9 L132.2,93.1 L136.0,90.5 L137.7,90.5 L138.5,87.8 L140.4,86.3 L139.6,85.4 L140.7,84.8 L139.5,84.1 L140.2,82.6 L142.5,82.3 L145.2,78.0 L149.7,79.7 L149.7,78.4 L150.6,79.4 L156.1,78.6 L157.4,76.7 L160.4,79.2 L165.0,75.6 L166.1,76.9 L168.0,76.1 L170.5,72.9 L172.7,73.4 L174.0,71.2 L176.4,71.3 L177.8,70.0 L181.0,71.1 L181.3,70.2 L183.4,72.1 L183.1,74.0 L184.4,75.1 L186.2,74.7 L186.9,76.2 L187.6,75.1 L189.6,75.5 L188.8,76.0 L189.6,76.6 L190.3,75.7 L192.0,77.5 L193.8,77.3 L195.0,79.1 L199.4,80.5 L201.7,79.6 L202.3,80.7 L202.5,79.7 L205.4,81.6 L205.4,84.3 L208.7,87.6 L216.4,89.5 L217.8,91.4 L220.8,91.0 L224.5,95.2 L229.5,97.2 L230.4,96.0 L236.6,96.4 L239.1,94.8 L243.4,95.6 L248.8,92.3 L249.3,89.9 L258.1,86.9 L259.5,88.0 L263.4,88.0 L264.1,90.3 L268.5,92.7 L268.3,96.0 L271.0,97.7 L274.4,97.2 L279.2,94.4 L284.2,95.3 L286.6,87.9 L291.1,86.4 L295.0,81.7 L297.4,80.5 L298.0,77.1 L303.9,73.4 L305.4,74.8 L304.0,97.8 L298.8,98.3 L296.2,100.0 L291.3,108.6 L291.3,112.4 L295.9,112.3 L299.9,116.4 L304.7,117.4 L306.4,115.4 L308.8,115.5 L310.1,117.4 L316.3,118.9 L318.5,115.8 L321.1,117.2 L328.6,117.1 L331.9,119.0 L337.3,118.9 L333.5,121.3 L335.7,134.1 L337.4,135.9 L339.8,136.3 L343.7,133.3 L350.4,134.1 L353.7,136.2 L351.6,139.9 L347.7,140.7 L347.3,142.8 L343.0,147.0 L345.4,152.5 L354.2,155.4 L362.4,155.3 L364.5,153.5 L370.0,155.4 L376.0,163.1 L384.0,164.2 L385.3,166.5 L387.7,167.1 L389.2,170.0 L391.1,169.9 L392.7,171.8 L396.6,170.9 L401.1,175.6 L411.5,180.4 L415.7,179.9 L423.9,182.1 L426.6,185.1 L429.8,185.0 L432.7,188.1 L435.3,187.3 L441.4,190.0 L445.0,194.2 L444.4,195.2 Z";
-      var cena = new THREE.Scene();
-      var camera = new THREE.PerspectiveCamera(45, 1, .1, 5000);
-      var renderer;
-      try { renderer = new THREE.WebGLRenderer({canvas:canvasEl, antialias:true, alpha:true}); }
-      catch(e){ return; }
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
-      renderer.shadowMap.enabled = true;
-
-      /* parse do path (somente M/L/Z) e construcao do THREE.Shape */
-      function construirShapeDoPath(d){
-        var shape = new THREE.Shape();
-        var tokens = d.match(/[ML][^ML]*/g) || [];
-        var iniciado = false;
-        tokens.forEach(function(tok){
-          var cmd = tok[0];
-          var corpo = tok.slice(1).replace(/Z/gi, '').trim();
-          if (!corpo) return;
-          var nums = corpo.split(/[\s,]+/).filter(function(s){return s.length;}).map(Number);
-          for (var i=0;i+1<nums.length;i+=2){
-            var x = nums[i], y = -nums[i+1]; // inverte Y (SVG cresce p/ baixo, Three cresce p/ cima)
-            if (cmd==='M' && !iniciado){ shape.moveTo(x,y); iniciado = true; } else { shape.lineTo(x,y); }
-          }
-        });
-        return shape;
-      }
-      var shapeMS = construirShapeDoPath(msPathD);
-      var extrudeSettings = {depth:14, bevelEnabled:true, bevelThickness:1.6, bevelSize:1.6, bevelSegments:2};
-      var geoMS = new THREE.ExtrudeGeometry(shapeMS, extrudeSettings);
-      geoMS.center();
-      geoMS.computeVertexNormals();
-      var matMS = new THREE.MeshStandardMaterial({color:0x2F7D42, roughness:.75, metalness:.05});
-      var matLateral = new THREE.MeshStandardMaterial({color:0x163C2C, roughness:.9});
-      var meshMS = new THREE.Mesh(geoMS, [matMS, matLateral]);
-      meshMS.rotation.x = -Math.PI/2.6;
-      cena.add(meshMS);
-
-      /* municipios reais das liderancas atuais do FOCAMS, em coordenadas aproximadas dentro do contorno */
-      var locais = [
-        {nome:'Aquidauana', pessoas:'Josias Costa França · 1º Secretário', x:200-260, y:230-263},
-        {nome:'Anastácio', pessoas:'Bianca Rui Gonçalves · 2ª Secretária', x:185-260, y:245-263},
-        {nome:'Dois Irmãos do Buriti', pessoas:'Eber Reginaldo Vitorino · 1º Tesoureiro', x:238-260, y:268-263},
-        {nome:'Campo Grande', pessoas:'Aguinaldo Arruda Areco, Lisio Lili · Presidente e Conselho Fiscal', x:292-260, y:250-263}
-      ];
-      var marcadores = [];
-      var alturaMS = 14;
-      locais.forEach(function(loc){
-        var geoEsfera = new THREE.SphereGeometry(4.2, 20, 20);
-        var matEsfera = new THREE.MeshStandardMaterial({color:0xC9973F, emissive:0xC9973F, emissiveIntensity:.5, roughness:.3});
-        var esfera = new THREE.Mesh(geoEsfera, matEsfera);
-        esfera.position.set(loc.x, alturaMS/2 + 8, -loc.y);
-        esfera.userData.loc = loc;
-        marcadores.push(esfera);
-        cena.add(esfera);
-        var geoHaste = new THREE.CylinderGeometry(.6,.6, 10, 8);
-        var haste = new THREE.Mesh(geoHaste, new THREE.MeshStandardMaterial({color:0xC9973F, emissive:0xC9973F, emissiveIntensity:.25}));
-        haste.position.set(loc.x, alturaMS/2 + 3, -loc.y);
-        cena.add(haste);
-      });
-
-      cena.add(new THREE.AmbientLight(0xffffff, .8));
-      var solMapa = new THREE.DirectionalLight(0xffffff, 1.05); solMapa.position.set(80,180,120); cena.add(solMapa);
-      var luzAgua = new THREE.PointLight(0x1D7A93, .5); luzAgua.position.set(-100,60,-80); cena.add(luzAgua);
-
-      /* controle simples de orbita por arrasto (sem OrbitControls) */
-      var raioCam = 320, azimute = 0.6, elevacao = .78, alvo = new THREE.Vector3(0,0,0);
-      var arrastando = false, ultimoX=0, ultimoY=0;
-      function atualizarCamera(){
-        var x = raioCam*Math.sin(elevacao)*Math.sin(azimute);
-        var y = raioCam*Math.cos(elevacao);
-        var z = raioCam*Math.sin(elevacao)*Math.cos(azimute);
-        camera.position.set(x,y,z);
-        camera.lookAt(alvo);
-      }
-      atualizarCamera();
-
-      canvasEl.addEventListener('pointerdown', function(e){ arrastando=true; ultimoX=e.clientX; ultimoY=e.clientY; });
-      window.addEventListener('pointerup', function(){ arrastando=false; });
-      window.addEventListener('pointermove', function(e){
-        if (!arrastando) return;
-        var dx = e.clientX-ultimoX, dy = e.clientY-ultimoY;
-        azimute -= dx*0.006; elevacao = Math.min(1.45, Math.max(.25, elevacao - dy*0.006));
-        ultimoX=e.clientX; ultimoY=e.clientY;
-        atualizarCamera();
-      });
-      canvasEl.addEventListener('wheel', function(e){
-        e.preventDefault();
-        raioCam = Math.min(560, Math.max(160, raioCam + e.deltaY*0.35));
-        atualizarCamera();
-      }, {passive:false});
-
-      var raycaster = new THREE.Raycaster();
-      var mouseNDC = new THREE.Vector2(-10,-10);
-      canvasEl.addEventListener('pointermove', function(e){
-        var r = canvasEl.getBoundingClientRect();
-        mouseNDC.x = ((e.clientX-r.left)/r.width)*2-1;
-        mouseNDC.y = -((e.clientY-r.top)/r.height)*2+1;
-        if (tooltip){ tooltip.style.left = (e.clientX-r.left)+'px'; tooltip.style.top = (e.clientY-r.top)+'px'; }
-      });
-
-      function redimensionarMapa(){
-        var w = wrap.clientWidth, h = wrap.clientHeight;
-        if (!w || !h) return;
-        camera.aspect = w/h; camera.updateProjectionMatrix();
-        renderer.setSize(w, h, false);
-      }
-      redimensionarMapa();
-      window.addEventListener('resize', redimensionarMapa);
-
-      var pulso = 0;
-      function animarMapa(){
-        pulso += 0.045;
-        marcadores.forEach(function(m, i){
-          var s = 1 + Math.sin(pulso + i)*.12;
-          m.scale.set(s,s,s);
-        });
-        raycaster.setFromCamera(mouseNDC, camera);
-        var hits = raycaster.intersectObjects(marcadores);
-        if (hits.length && tooltip){
-          var loc = hits[0].object.userData.loc;
-          tooltip.innerHTML = loc.nome + '<small>' + loc.pessoas + '</small>';
-          tooltip.style.opacity = '1';
-          canvasEl.style.cursor = 'pointer';
-        } else if (tooltip){
-          tooltip.style.opacity = '0';
-          canvasEl.style.cursor = arrastando ? 'grabbing' : 'grab';
-        }
-        renderer.render(cena, camera);
-        requestAnimationFrame(animarMapa);
-      }
-      animarMapa();
-    })();
-  }
-})();
+  })();
 </script>
 
 </body>
