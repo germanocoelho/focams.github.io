@@ -153,6 +153,7 @@ h1,h2,h3,h4{font-family:var(--disp); font-weight:600; color:var(--mata); letter-
 }
 .roda-centro img{width:78%; height:auto; animation:roda-respirar 6s ease-in-out infinite}
 @keyframes roda-respirar{0%,100%{transform:scale(1)} 50%{transform:scale(1.045)}}
+@keyframes hub-respirar{0%,100%{transform:translate(-50%,-50%) scale(1)} 50%{transform:translate(-50%,-50%) scale(1.045)}}
 .roda-brilho{
   position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
   width:46%; height:46%; border-radius:50%;
@@ -246,9 +247,9 @@ h1,h2,h3,h4{font-family:var(--disp); font-weight:600; color:var(--mata); letter-
   position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
   width:150px; height:150px; border-radius:50%; background:var(--mata); color:var(--areia);
   display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:10px;
-  box-shadow:0 16px 40px rgba(22,60,44,.3); animation:roda-respirar 6s ease-in-out infinite;
+  box-shadow:0 16px 40px rgba(22,60,44,.3); animation:hub-respirar 6s ease-in-out infinite;
 }
-.cd-hub{animation:roda-respirar 6s ease-in-out infinite}
+.cd-hub{animation:hub-respirar 6s ease-in-out infinite}
 .roda-hub strong{font-family:var(--disp); font-size:1rem; line-height:1.2}
 .roda-hub span{font-family:var(--dado); font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ouro); margin-top:6px}
 @media (max-width:640px){
@@ -936,7 +937,7 @@ footer a:hover{color:var(--ouro)}
           <line x1="300" y1="300" x2="80" y2="300"/>
         </svg>
         <div class="roda-brilho2" aria-hidden="true"></div>
-        <div class="cd-hub"><span>Eixo ativo</span><strong id="cdHubTitulo">Terra e Meio Ambiente</strong></div>
+        <div class="cd-hub"><span>Base legal</span><strong id="cdHubTitulo">Art. 4º do Estatuto</strong></div>
       </div>
       <div class="cd-lista reveal" id="cdLista"></div>
     </div>
@@ -1396,7 +1397,6 @@ footer a:hover{color:var(--ouro)}
       selector.querySelectorAll('.cd-no').forEach(function(b){
         b.classList.toggle('on', b.getAttribute('data-cat') === chave);
       });
-      hubTitulo.textContent = d.label;
       lista.innerHTML = '';
       d.leis.forEach(function(lei, i){
         var a = document.createElement('a');
