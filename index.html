@@ -483,31 +483,37 @@ footer a:hover{color:var(--ouro)}
 #faixa3d{width:100%; height:100%; display:block}
 @media (max-width:640px){ .faixa3d-wrap{height:100px} }
 
-/* ===== CIRCULO DE DIREITOS (legislacao) ===== */
-.cd-wrap{display:grid; grid-template-columns:.85fr 1.15fr; gap:60px; align-items:center; margin-top:56px}
-@media (max-width:900px){ .cd-wrap{grid-template-columns:1fr; gap:40px} }
-.cd-selector{position:relative; width:min(420px,90vw); aspect-ratio:1/1; margin:0 auto}
-.cd-eixo{position:absolute; inset:8%; border-radius:50%; border:1px dashed rgba(22,60,44,.18)}
-.cd-linha{position:absolute; top:50%; left:50%; height:1.5px; background:rgba(22,60,44,.15); transform-origin:0 50%; transition:background .4s ease, opacity .4s ease}
+/* ===== CIRCULO DE DIREITOS (legislacao) — mesma estrutura e espacamento da Roda da Diretoria ===== */
+.cd-wrap{display:block; margin-top:56px}
+.cd-selector{position:relative; width:min(560px,92vw); aspect-ratio:1/1; margin:0 auto; perspective:1200px}
+.cd-eixo{position:absolute; inset:0; border-radius:50%; border:1px dashed rgba(22,60,44,.22)}
 .cd-no{
-  position:absolute; transform:translate(-50%,-50%); width:112px; height:112px; border-radius:50%;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; text-align:center; padding:8px;
-  background:var(--marfim); border:2px solid rgba(22,60,44,.14); cursor:pointer; font-family:var(--corpo);
-  transition:transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s ease, box-shadow .35s ease, background .35s ease;
+  position:absolute; transform:translate(-50%,-50%); width:172px; text-align:center;
+  background:var(--marfim); border:var(--anel); border-radius:16px; padding:16px 14px; cursor:pointer;
+  font-family:var(--corpo); box-shadow:0 10px 26px rgba(22,60,44,.08);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .35s ease, background .35s ease;
 }
-.cd-no-ico{font-size:1.35rem}
-.cd-no-label{font-size:.66rem; font-weight:700; line-height:1.25; color:var(--carvao-suave)}
-.cd-no:hover{transform:translate(-50%,-50%) scale(1.06)}
-.cd-no.on{box-shadow:0 14px 30px rgba(22,60,44,.22); transform:translate(-50%,-50%) scale(1.1)}
-.cd-no.on .cd-no-label{color:var(--marfim)}
+.cd-no-ico{font-size:1.4rem; margin-bottom:4px; display:block}
+.cd-no-label{font-size:.82rem; font-weight:700; line-height:1.3; color:var(--mata); font-family:var(--disp)}
+.cd-no:hover{transform:translate(-50%,-50%) translateY(-6px); box-shadow:0 18px 36px rgba(22,60,44,.16)}
+.cd-no.on{background:var(--mata); border-color:var(--mata)}
+.cd-no.on .cd-no-label{color:var(--areia)}
 .cd-hub{
   position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
-  width:130px; height:130px; border-radius:50%; background:var(--mata); color:var(--areia);
-  display:flex; align-items:center; justify-content:center; text-align:center; padding:14px;
-  box-shadow:0 16px 40px rgba(22,60,44,.28);
+  width:150px; height:150px; border-radius:50%; background:var(--mata); color:var(--areia);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:10px;
+  box-shadow:0 16px 40px rgba(22,60,44,.3);
 }
-.cd-hub strong{font-family:var(--disp); font-size:.92rem; line-height:1.25}
-.cd-lista{display:flex; flex-direction:column; gap:14px; min-height:260px}
+.cd-hub span{font-family:var(--dado); font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ouro); margin-bottom:6px}
+.cd-hub strong{font-family:var(--disp); font-size:1rem; line-height:1.2}
+@media (max-width:640px){
+  .cd-selector{width:100%; aspect-ratio:auto; height:auto; display:flex; flex-direction:column; gap:14px}
+  .cd-eixo{display:none}
+  .cd-no{position:static !important; transform:none !important; width:100%}
+  .cd-no:hover{transform:none !important}
+  .cd-hub{position:static; transform:none; width:100%; height:auto; padding:22px; border-radius:20px}
+}
+.cd-lista{display:flex; flex-direction:column; gap:14px; min-height:260px; max-width:720px; margin:44px auto 0}
 .cd-lei{
   background:var(--marfim); border:var(--anel); border-radius:16px; padding:20px 22px;
   opacity:0; transform:translateX(18px); animation:cd-entra .5s cubic-bezier(.2,.8,.2,1) forwards;
@@ -888,7 +894,7 @@ footer a:hover{color:var(--ouro)}
     <div class="cd-wrap">
       <div class="cd-selector reveal" id="cdSelector">
         <div class="cd-eixo"></div>
-        <div class="cd-hub"><strong id="cdHubTitulo">Terra e Meio Ambiente</strong></div>
+        <div class="cd-hub"><span>Eixo ativo</span><strong id="cdHubTitulo">Terra e Meio Ambiente</strong></div>
       </div>
       <div class="cd-lista reveal" id="cdLista"></div>
     </div>
@@ -1324,7 +1330,7 @@ footer a:hover{color:var(--ouro)}
       }
     };
     var ordem = ['terra','direitos','saude','trabalho'];
-    var angPos = [{x:50,y:6},{x:94,y:50},{x:50,y:94},{x:6,y:50}];
+    var angPos = [{x:50,y:13.33},{x:86.67,y:50},{x:50,y:86.67},{x:13.33,y:50}];
     var selector = document.getElementById('cdSelector');
     var lista = document.getElementById('cdLista');
     var hubTitulo = document.getElementById('cdHubTitulo');
@@ -1338,21 +1344,15 @@ footer a:hover{color:var(--ouro)}
       btn.setAttribute('data-cat', chave);
       btn.style.left = angPos[i].x + '%';
       btn.style.top = angPos[i].y + '%';
-      btn.style.setProperty('--cor', d.cor);
       btn.innerHTML = '<span class="cd-no-ico">'+d.icon+'</span><span class="cd-no-label">'+d.label+'</span>';
       btn.addEventListener('click', function(){ ativarCategoria(chave); });
-      btn.addEventListener('pointerenter', function(){ if(!btn.classList.contains('on')) btn.style.borderColor = d.cor; });
-      btn.addEventListener('pointerleave', function(){ if(!btn.classList.contains('on')) btn.style.borderColor = ''; });
       selector.appendChild(btn);
     });
 
     function ativarCategoria(chave){
       var d = dados[chave];
       selector.querySelectorAll('.cd-no').forEach(function(b){
-        var on = b.getAttribute('data-cat') === chave;
-        b.classList.toggle('on', on);
-        b.style.background = on ? d.cor : '';
-        b.style.borderColor = on ? d.cor : '';
+        b.classList.toggle('on', b.getAttribute('data-cat') === chave);
       });
       hubTitulo.textContent = d.label;
       lista.innerHTML = '';
