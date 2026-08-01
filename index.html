@@ -332,6 +332,13 @@ h1,h2,h3,h4{font-family:var(--disp); font-weight:600; color:var(--mata); letter-
 .doc-card h4{font-size:1rem; margin-bottom:10px; line-height:1.4}
 .doc-card .doc-meta{font-family:var(--dado); font-size:.76rem; color:var(--carvao-suave); line-height:1.9}
 .doc-card .doc-meta b{color:var(--carvao)}
+.doc-card .doc-aviso{font-size:.76rem; color:var(--carvao-suave); line-height:1.6; margin-top:14px; padding-top:14px; border-top:1px dashed rgba(22,60,44,.18)}
+.doc-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.doc-btn{display:inline-flex; align-items:center; gap:6px; font-family:var(--dado); font-size:.72rem; font-weight:700; letter-spacing:.02em;
+  color:var(--marfim); background:var(--folha); padding:9px 14px; border-radius:20px; text-decoration:none; transition:transform .2s ease, background .2s ease}
+.doc-btn:hover{transform:translateY(-2px); background:var(--mata)}
+.doc-btn:nth-child(2){background:var(--agua)}
+.doc-btn:nth-child(2):hover{background:var(--mata)}
 
 /* ===== CONTATO ===== */
 .contato-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:54px}
@@ -893,10 +900,10 @@ footer a:hover{color:var(--ouro)}
     <div class="fontes-lista reveal">
       <div class="fontes-rot" data-i18n="fontes_rotulo">Saiba mais</div>
       <ul>
-        <li><a href="https://mapaosc.ipea.gov.br/detalhar/1261444" target="_blank" rel="noopener">FOCAMS no Mapa das Organizações da Sociedade Civil · IPEA</a></li>
-        <li><a href="https://imagem.camara.leg.br/internet/audio/Resultado.asp?txtCodigo=71160" target="_blank" rel="noopener">Áudio da Audiência Pública sobre produção agrícola indígena · Câmara dos Deputados, 18/10/2017</a></li>
-        <li><a href="https://aprosojabrasil.com.br/comunicacao/blog/noticias-novidades/2019/02/12/encontro-nacional-de-agricultores-indigenas-acontece-em-mato-grosso/" target="_blank" rel="noopener">Encontro Nacional de Agricultores Indígenas acontece em Mato Grosso · Aprosoja Brasil</a></li>
-        <li><a href="https://amazonaspix.com.br/ii-encontro-nacional-de-agricultores-e-produtores-indigenas-do-brasil-acontera-nos-dias-25-e-26-de-novembro-em-brasilia/" target="_blank" rel="noopener">II Encontro Nacional de Agricultores e Produtores Indígenas do Brasil · Amazonas Pix</a></li>
+        <li><a href="https://mapaosc.ipea.gov.br/detalhar/1261444" target="_blank" rel="noopener" data-i18n="fonte1_titulo">FOCAMS no Mapa das Organizações da Sociedade Civil · IPEA</a></li>
+        <li><a href="https://imagem.camara.leg.br/internet/audio/Resultado.asp?txtCodigo=71160" target="_blank" rel="noopener" data-i18n="fonte2_titulo">Áudio da Audiência Pública sobre produção agrícola indígena · Câmara dos Deputados, 18/10/2017</a></li>
+        <li><a href="https://aprosojabrasil.com.br/comunicacao/blog/noticias-novidades/2019/02/12/encontro-nacional-de-agricultores-indigenas-acontece-em-mato-grosso/" target="_blank" rel="noopener" data-i18n="fonte3_titulo">Encontro Nacional de Agricultores Indígenas acontece em Mato Grosso · Aprosoja Brasil</a></li>
+        <li><a href="https://amazonaspix.com.br/ii-encontro-nacional-de-agricultores-e-produtores-indigenas-do-brasil-acontera-nos-dias-25-e-26-de-novembro-em-brasilia/" target="_blank" rel="noopener" data-i18n="fonte4_titulo">II Encontro Nacional de Agricultores e Produtores Indígenas do Brasil · Amazonas Pix</a></li>
       </ul>
     </div>
   </div>
@@ -940,11 +947,21 @@ footer a:hover{color:var(--ouro)}
         <span class="doc-tipo" data-i18n="doc1_tipo">Estatuto Social</span>
         <h4 data-i18n="doc1_h">Estatuto Social da Organização Indígena FOCAMS</h4>
         <div class="doc-meta"><span data-i18n="doc_meta_cnpj">CNPJ:</span> <b>29.056.274/0001-84</b><br><span data-i18n="doc_meta_foro">Foro: Comarca de Aquidauana/MS</span></div>
+        <p class="doc-aviso" data-i18n="doc_aviso">Documento sob guarda da Diretoria. Solicite sua cópia digital pelos canais oficiais abaixo.</p>
+        <div class="doc-actions">
+          <a class="doc-btn" href="mailto:focams.institucional@hotmail.com?subject=Solicita%C3%A7%C3%A3o%20de%20c%C3%B3pia%20do%20Estatuto%20Social%20do%20FOCAMS&body=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20uma%20c%C3%B3pia%20do%20Estatuto%20Social%20da%20Organiza%C3%A7%C3%A3o%20Ind%C3%ADgena%20FOCAMS%20%28CNPJ%2029.056.274%2F0001-84%29.%20Obrigado%28a%29." data-i18n="doc_btn_email">✉ Solicitar por e-mail</a>
+          <a class="doc-btn" href="https://wa.me/5567991970739?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20uma%20c%C3%B3pia%20do%20Estatuto%20Social%20da%20Organiza%C3%A7%C3%A3o%20Ind%C3%ADgena%20FOCAMS%20%28CNPJ%2029.056.274%2F0001-84%29." target="_blank" rel="noopener" data-i18n="doc_btn_whats">📱 Solicitar por WhatsApp</a>
+        </div>
       </div>
       <div class="doc-card reveal holofote">
         <span class="doc-tipo" data-i18n="doc2_tipo">Ata registrada</span>
         <h4 data-i18n="doc2_h">Ata de Assembleia Geral Extraordinária de Reorganização</h4>
         <div class="doc-meta"><span data-i18n="doc_meta_registro">Registro nº</span> <b>731</b>, Livro A38, fls. 111<br><span data-i18n="doc_meta_protocolo">Protocolo</span> <b>014.799</b> · Aquidauana, 25/05/2026</div>
+        <p class="doc-aviso" data-i18n="doc_aviso">Documento sob guarda da Diretoria. Solicite sua cópia digital pelos canais oficiais abaixo.</p>
+        <div class="doc-actions">
+          <a class="doc-btn" href="mailto:focams.institucional@hotmail.com?subject=Solicita%C3%A7%C3%A3o%20de%20c%C3%B3pia%20da%20Ata%20registrada%20do%20FOCAMS&body=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20uma%20c%C3%B3pia%20da%20Ata%20de%20Assembleia%20Geral%20Extraordin%C3%A1ria%20de%20Reorganiza%C3%A7%C3%A3o%20do%20FOCAMS%20%28Registro%20n%C2%BA%20731%2C%20Livro%20A38%2C%20fls.%20111%2C%20Protocolo%20014.799%29.%20Obrigado%28a%29." data-i18n="doc_btn_email">✉ Solicitar por e-mail</a>
+          <a class="doc-btn" href="https://wa.me/5567991970739?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20uma%20c%C3%B3pia%20da%20Ata%20registrada%20do%20FOCAMS%20%28Registro%20n%C2%BA%20731%2C%20Protocolo%20014.799%29." target="_blank" rel="noopener" data-i18n="doc_btn_whats">📱 Solicitar por WhatsApp</a>
+        </div>
       </div>
       <div class="doc-card reveal holofote">
         <span class="doc-tipo" data-i18n="doc3_tipo">Sede</span>
@@ -1664,7 +1681,14 @@ footer a:hover{color:var(--ouro)}
       footer_credito1: {pt:'Mestre em Propriedade Intelectual e Transferência de Tecnologia para Inovação', en:'Master\'s in Intellectual Property and Technology Transfer for Innovation', es:'Máster en Propiedad Intelectual y Transferencia de Tecnología para la Innovación', fr:'Master en Propriété Intellectuelle et Transfert de Technologie pour l\'Innovation'},
       footer_credito2: {pt:'e pelo', en:'and by the', es:'y por el', fr:'et par l\''},
       footer_presidente: {pt:'Presidente', en:'President', es:'Presidenta', fr:'Présidente'},
-      footer_gestao: {pt:'Criado na gestão Aguinaldo Arruda Areco', en:'Created under the administration of Aguinaldo Arruda Areco', es:'Creado durante la gestión de Aguinaldo Arruda Areco', fr:'Créé sous la présidence d\'Aguinaldo Arruda Areco'}
+      footer_gestao: {pt:'Criado na gestão Aguinaldo Arruda Areco', en:'Created under the administration of Aguinaldo Arruda Areco', es:'Creado durante la gestión de Aguinaldo Arruda Areco', fr:'Créé sous la présidence d\'Aguinaldo Arruda Areco'},
+      fonte1_titulo: {pt:'FOCAMS no Mapa das Organizações da Sociedade Civil · IPEA', en:'FOCAMS on the Civil Society Organizations Map · IPEA', es:'FOCAMS en el Mapa de las Organizaciones de la Sociedad Civil · IPEA', fr:'Le FOCAMS sur la carte des organisations de la société civile · IPEA'},
+      fonte2_titulo: {pt:'Áudio da Audiência Pública sobre produção agrícola indígena · Câmara dos Deputados, 18/10/2017', en:'Audio recording of the Public Hearing on Indigenous agricultural production · Chamber of Deputies, October 18, 2017', es:'Audio de la Audiencia Pública sobre producción agrícola indígena · Cámara de Diputados, 18/10/2017', fr:'Enregistrement audio de l\'audition publique sur la production agricole autochtone · Chambre des Députés, 18/10/2017'},
+      fonte3_titulo: {pt:'Encontro Nacional de Agricultores Indígenas acontece em Mato Grosso · Aprosoja Brasil', en:'National Meeting of Indigenous Farmers takes place in Mato Grosso · Aprosoja Brasil', es:'Encuentro Nacional de Agricultores Indígenas se realiza en Mato Grosso · Aprosoja Brasil', fr:'La Rencontre Nationale des Agriculteurs Autochtones a lieu dans le Mato Grosso · Aprosoja Brasil'},
+      fonte4_titulo: {pt:'II Encontro Nacional de Agricultores e Produtores Indígenas do Brasil · Amazonas Pix', en:'2nd National Meeting of Indigenous Farmers and Producers of Brazil · Amazonas Pix', es:'II Encuentro Nacional de Agricultores y Productores Indígenas de Brasil · Amazonas Pix', fr:'IIe Rencontre Nationale des Agriculteurs et Producteurs Autochtones du Brésil · Amazonas Pix'},
+      doc_aviso: {pt:'Documento sob guarda da Diretoria. Solicite sua cópia digital pelos canais oficiais abaixo.', en:'Document held by the Board. Request your digital copy through the official channels below.', es:'Documento bajo custodia de la Directiva. Solicite su copia digital por los canales oficiales a continuación.', fr:'Document conservé par le Conseil. Demandez votre copie numérique via les canaux officiels ci-dessous.'},
+      doc_btn_email: {pt:'✉ Solicitar por e-mail', en:'✉ Request by email', es:'✉ Solicitar por correo', fr:'✉ Demander par e-mail'},
+      doc_btn_whats: {pt:'📱 Solicitar por WhatsApp', en:'📱 Request via WhatsApp', es:'📱 Solicitar por WhatsApp', fr:'📱 Demander via WhatsApp'}
     };
 
     function t(chave, vars){
