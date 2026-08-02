@@ -1412,56 +1412,59 @@ footer a:hover{color:var(--ouro)}
     window.addEventListener('resize', function(){ redimensionar(); criarParticulas(); });
   }
 
-  /* ---- 3D: constelacao de contas no hero (colar de micangas, em Three.js) ---- */
+  /* ---- 3D: a roda do FOCAMS -- anel dourado + anel verde + contas azuis
+     orbitando + estrutura facetada (territorio) girando atras, em Three.js ---- */
   if (window.THREE){
     (function(){
       var wrap = document.getElementById('contas3d-wrap');
       var canvasEl = document.getElementById('contas3d');
       if (!wrap || !canvasEl) return;
       var cena = new THREE.Scene();
-      var camera = new THREE.PerspectiveCamera(52, 1, .1, 100);
-      camera.position.z = 13;
+      var camera = new THREE.PerspectiveCamera(45, 1, .1, 100);
+      camera.position.set(0, 0, 9);
       var renderer;
       try { renderer = new THREE.WebGLRenderer({canvas:canvasEl, alpha:true, antialias:true}); }
       catch(e){ return; }
       renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
 
-      var coresHex = [0x2F7D42, 0x1D7A93, 0xB5602A, 0xC9973F];
       var grupo = new THREE.Group();
       cena.add(grupo);
 
-      var N = 46, pontos = [];
-      for (var i=0;i<N;i++){
-        var phi = Math.acos(1 - 2*(i+.5)/N);
-        var theta = Math.PI * (1 + Math.sqrt(5)) * i;
-        var raio = 5.2;
-        var x = raio*Math.sin(phi)*Math.cos(theta);
-        var y = raio*Math.sin(phi)*Math.sin(theta);
-        var z = raio*Math.cos(phi);
-        pontos.push(new THREE.Vector3(x,y,z));
-        var geo = new THREE.SphereGeometry(.11 + Math.random()*.07, 12, 12);
-        var mat = new THREE.MeshStandardMaterial({color:coresHex[i%4], roughness:.35, metalness:.15, emissive:coresHex[i%4], emissiveIntensity:.12});
-        var conta = new THREE.Mesh(geo, mat);
-        conta.position.copy(pontos[i]);
-        grupo.add(conta);
-      }
-      /* linhas de conexao entre contas proximas: efeito colar / constelacao */
-      var posicoesLinha = [];
-      for (var a=0;a<pontos.length;a++){
-        for (var b=a+1;b<pontos.length;b++){
-          if (pontos[a].distanceTo(pontos[b]) < 3.4){
-            posicoesLinha.push(pontos[a].x,pontos[a].y,pontos[a].z, pontos[b].x,pontos[b].y,pontos[b].z);
-          }
-        }
-      }
-      var geoLinhas = new THREE.BufferGeometry();
-      geoLinhas.setAttribute('position', new THREE.Float32BufferAttribute(posicoesLinha, 3));
-      var matLinhas = new THREE.LineBasicMaterial({color:0x2F7D42, transparent:true, opacity:.16});
-      grupo.add(new THREE.LineSegments(geoLinhas, matLinhas));
+      /* estrutura facetada do territorio, girando mais ao fundo */
+      var terrGeo = new THREE.IcosahedronGeometry(2.1, 0);
+      var terrMat = new THREE.MeshBasicMaterial({color:0x163C2C, wireframe:true, transparent:true, opacity:.35});
+      var territorio = new THREE.Mesh(terrGeo, terrMat);
+      territorio.position.z = -1.4;
+      grupo.add(territorio);
 
-      cena.add(new THREE.AmbientLight(0xffffff, .75));
-      var luz1 = new THREE.PointLight(0xF2E9D8, 1.1); luz1.position.set(6,5,8); cena.add(luz1);
-      var luz2 = new THREE.PointLight(0x1D7A93, .6); luz2.position.set(-6,-4,6); cena.add(luz2);
+      /* anel dourado externo (o Forum, a roda) */
+      var anelOuroGeo = new THREE.TorusGeometry(2.7, 0.05, 16, 100);
+      var anelOuroMat = new THREE.MeshStandardMaterial({color:0xC9973F, roughness:.35, metalness:.35, emissive:0xC9973F, emissiveIntensity:.15});
+      var anelOuro = new THREE.Mesh(anelOuroGeo, anelOuroMat);
+      grupo.add(anelOuro);
+
+      /* anel verde interno (a terra, MS) */
+      var anelVerdeGeo = new THREE.TorusGeometry(2.28, 0.028, 16, 100);
+      var anelVerdeMat = new THREE.MeshStandardMaterial({color:0x2F7D42, roughness:.4, metalness:.2, emissive:0x2F7D42, emissiveIntensity:.12});
+      var anelVerde = new THREE.Mesh(anelVerdeGeo, anelVerdeMat);
+      grupo.add(anelVerde);
+
+      /* contas azuis orbitando -- o "colar" que conecta as aldeias */
+      var contas = new THREE.Group();
+      var N = 16;
+      for (var i=0;i<N;i++){
+        var geo = new THREE.SphereGeometry(.11 + (i%3)*.015, 14, 14);
+        var mat = new THREE.MeshStandardMaterial({color:0x1D7A93, roughness:.3, metalness:.25, emissive:0x1D7A93, emissiveIntensity:.18});
+        var conta = new THREE.Mesh(geo, mat);
+        var ang = (i/N) * Math.PI * 2;
+        conta.position.set(Math.cos(ang)*2.7, Math.sin(ang)*2.7, 0);
+        contas.add(conta);
+      }
+      grupo.add(contas);
+
+      cena.add(new THREE.AmbientLight(0xffffff, .8));
+      var luz1 = new THREE.PointLight(0xF2E9D8, 1.0); luz1.position.set(6,5,8); cena.add(luz1);
+      var luz2 = new THREE.PointLight(0x1D7A93, .5); luz2.position.set(-6,-4,6); cena.add(luz2);
 
       function redimensionar3d(){
         var w = wrap.clientWidth, h = wrap.clientHeight;
@@ -1478,11 +1481,19 @@ footer a:hover{color:var(--ouro)}
         my3d = (e.clientY/window.innerHeight - .5);
       });
 
+      var relogio3d = new THREE.Clock();
       function animar3d(){
-        grupo.rotation.y += .0028;
-        grupo.rotation.x += .0009;
-        camera.position.x += (mx3d*2.4 - camera.position.x)*.03;
-        camera.position.y += (-my3d*2.0 - camera.position.y)*.03;
+        var t = relogio3d.getElapsedTime();
+        anelOuro.rotation.x = Math.PI/2.6 + my3d*.3;
+        anelOuro.rotation.y = t*.15 + mx3d*.3;
+        anelVerde.rotation.x = anelOuro.rotation.x;
+        anelVerde.rotation.y = -t*.11 + mx3d*.2;
+        contas.rotation.x = anelOuro.rotation.x;
+        contas.rotation.y = t*.15 + mx3d*.3;
+        territorio.rotation.x = t*.06;
+        territorio.rotation.y = t*.08;
+        camera.position.x += (mx3d*1.4 - camera.position.x)*.03;
+        camera.position.y += (-my3d*1.1 - camera.position.y)*.03;
         camera.lookAt(0,0,0);
         renderer.render(cena, camera);
         requestAnimationFrame(animar3d);
@@ -1687,10 +1698,9 @@ footer a:hover{color:var(--ouro)}
     });
   }
 
-  /* ===== ACRESCIMO: anéis 3D giratórios (mesma linguagem do "colar de contas" do hero,
-     aqui como anéis reais via THREE.TorusGeometry) — divisores decorativos para as
-     seções que ainda não tinham nenhum efeito tridimensional. Função nova e independente,
-     não toca em nenhuma função já existente (contas3d/faixa3d permanecem intactas). */
+  /* ===== ACRESCIMO: divisores decorativos com a mesma "roda" do hero
+     (anel dourado + anel verde + contas azuis orbitando + estrutura facetada atras),
+     para as secoes que ainda nao tinham nenhum efeito tridimensional. */
   if (window.THREE){
     var telaEstreita = matchMedia('(max-width:640px)').matches;
     var semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1699,27 +1709,44 @@ footer a:hover{color:var(--ouro)}
       if (!canvasEl) return;
       var cena = new THREE.Scene();
       var camera = new THREE.PerspectiveCamera(45, 1, .1, 100);
-      camera.position.set(0, 0, 11);
+      camera.position.set(0, 0, 9);
       var renderer;
       try { renderer = new THREE.WebGLRenderer({canvas:canvasEl, alpha:true, antialias:!telaEstreita}); }
       catch(e){ return; }
-      // celular: pixelRatio mais baixo poupa GPU/bateria; desktop mantém nitidez
       renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, telaEstreita ? 1.5 : 2));
 
-      var coresAneis = [0xC9973F, 0x2F7D42, 0x1D7A93, 0xB5602A];
-      var aneis = [];
-      // menos anéis e geometria mais simples em tela estreita = mesmo efeito, mais leve no celular
-      var total = telaEstreita ? 4 : 7;
-      var segmentos = telaEstreita ? 24 : 48;
-      for (var i=0;i<total;i++){
-        var geo = new THREE.TorusGeometry(.85, .16, 12, segmentos);
-        var mat = new THREE.MeshStandardMaterial({color:coresAneis[i%coresAneis.length], roughness:.35, metalness:.25});
-        var m = new THREE.Mesh(geo, mat);
-        m.position.x = (i - (total-1)/2) * 1.55;
-        m.userData.fase = i*0.6;
-        aneis.push(m);
-        cena.add(m);
+      var grupoDiv = new THREE.Group();
+      cena.add(grupoDiv);
+
+      var segmentosDiv = telaEstreita ? 40 : 90;
+      var terrGeoDiv = new THREE.IcosahedronGeometry(1.55, 0);
+      var terrMatDiv = new THREE.MeshBasicMaterial({color:0x163C2C, wireframe:true, transparent:true, opacity:.3});
+      var territorioDiv = new THREE.Mesh(terrGeoDiv, terrMatDiv);
+      territorioDiv.position.z = -1;
+      grupoDiv.add(territorioDiv);
+
+      var anelOuroGeoDiv = new THREE.TorusGeometry(1.9, 0.035, 12, segmentosDiv);
+      var anelOuroMatDiv = new THREE.MeshStandardMaterial({color:0xC9973F, roughness:.35, metalness:.35, emissive:0xC9973F, emissiveIntensity:.15});
+      var anelOuroDiv = new THREE.Mesh(anelOuroGeoDiv, anelOuroMatDiv);
+      grupoDiv.add(anelOuroDiv);
+
+      var anelVerdeGeoDiv = new THREE.TorusGeometry(1.6, 0.02, 12, segmentosDiv);
+      var anelVerdeMatDiv = new THREE.MeshStandardMaterial({color:0x2F7D42, roughness:.4, metalness:.2, emissive:0x2F7D42, emissiveIntensity:.12});
+      var anelVerdeDiv = new THREE.Mesh(anelVerdeGeoDiv, anelVerdeMatDiv);
+      grupoDiv.add(anelVerdeDiv);
+
+      var contasDiv = new THREE.Group();
+      var Ndiv = telaEstreita ? 8 : 14;
+      for (var i=0;i<Ndiv;i++){
+        var geo = new THREE.SphereGeometry(.075, 12, 12);
+        var mat = new THREE.MeshStandardMaterial({color:0x1D7A93, roughness:.3, metalness:.25, emissive:0x1D7A93, emissiveIntensity:.18});
+        var conta = new THREE.Mesh(geo, mat);
+        var ang = (i/Ndiv) * Math.PI * 2;
+        conta.position.set(Math.cos(ang)*1.9, Math.sin(ang)*1.9, 0);
+        contasDiv.add(conta);
       }
+      grupoDiv.add(contasDiv);
+
       cena.add(new THREE.AmbientLight(0xffffff, .8));
       var luzAneis = new THREE.DirectionalLight(0xffffff, .9); luzAneis.position.set(3,6,8); cena.add(luzAneis);
 
@@ -1728,7 +1755,7 @@ footer a:hover{color:var(--ouro)}
         if (!w || !h) return;
         camera.aspect = w/h; camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
-        var escala = Math.max(.55, Math.min(1, w/900));
+        var escala = Math.max(.6, Math.min(1, h/150));
         cena.scale.set(escala, escala, escala);
       }
       redimensionarAneis();
@@ -1743,13 +1770,19 @@ footer a:hover{color:var(--ouro)}
         }, {threshold:.01}).observe(wrap);
       }
 
-      function animarAneis(t){
+      var relogioDiv = new THREE.Clock();
+      function animarAneis(){
         if (visivel){
           if (!semMovimento){
-            aneis.forEach(function(m){
-              m.rotation.y = t*0.0011 + m.userData.fase;
-              m.rotation.x = .5 + Math.sin(t*0.0006 + m.userData.fase)*.25;
-            });
+            var t = relogioDiv.getElapsedTime();
+            anelOuroDiv.rotation.x = Math.PI/2.6;
+            anelOuroDiv.rotation.y = t*.2;
+            anelVerdeDiv.rotation.x = anelOuroDiv.rotation.x;
+            anelVerdeDiv.rotation.y = -t*.15;
+            contasDiv.rotation.x = anelOuroDiv.rotation.x;
+            contasDiv.rotation.y = t*.2;
+            territorioDiv.rotation.x = t*.08;
+            territorioDiv.rotation.y = t*.1;
           }
           renderer.render(cena, camera);
         }
