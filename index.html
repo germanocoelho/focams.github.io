@@ -221,9 +221,32 @@ h1,h2,h3,h4{font-family:var(--disp); font-weight:600; color:var(--mata); letter-
 .marca-fechar:hover{transform:rotate(90deg)}
 
 /* ===== SOBRE ===== */
-.sobre-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:70px; align-items:start; margin-top:54px}
+.sobre-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:70px; align-items:start; margin-top:54px; position:relative}
 @media (max-width:860px){.sobre-grid{grid-template-columns:1fr; gap:40px}}
-.sobre-fatos{display:flex; flex-direction:column; gap:0}
+.sobre-fatos{display:flex; flex-direction:column; gap:0; position:relative}
+
+/* ===== RODA ANIMADA · SECAO SOBRE (assinatura visual: "uma roda, muitas vozes") ===== */
+.sobre-roda-wrap{ position:relative; width:210px; height:210px; margin:0 auto 34px; }
+.sobre-roda-svg{ width:100%; height:100%; overflow:visible }
+.sobre-roda-anel-ext{
+  fill:none; stroke:var(--ouro); stroke-width:1.1; stroke-dasharray:4 7; opacity:.55;
+  transform-origin:105px 105px; animation:sobreRodaGira 40s linear infinite;
+}
+.sobre-roda-anel-int{
+  fill:none; stroke:var(--folha); stroke-width:.7; opacity:.4;
+  transform-origin:105px 105px; animation:sobreRodaGira 30s linear infinite reverse;
+}
+@keyframes sobreRodaGira{ from{ transform:rotate(0deg) } to{ transform:rotate(360deg) } }
+.sobre-roda-ponto{
+  fill:var(--agua); transform-origin:center;
+  animation:sobreRodaPulso 3.2s ease-in-out infinite;
+}
+@keyframes sobreRodaPulso{ 0%,100%{ opacity:.45; r:4 } 50%{ opacity:1; r:6 } }
+.sobre-roda-centro{
+  font-family:var(--dado); font-size:.62rem; letter-spacing:.08em; text-transform:uppercase;
+  fill:var(--carvao-suave);
+}
+@media (max-width:860px){ .sobre-roda-wrap{ width:150px; height:150px } }
 .fato{padding:22px 0; border-top:var(--anel)}
 .fato:last-child{border-bottom:var(--anel)}
 .fato-n{font-family:var(--dado); font-size:1.7rem; color:var(--folha); display:block; margin-bottom:4px}
@@ -606,93 +629,9 @@ footer a:hover{color:var(--ouro)}
 @media (hover:none){
   .holofote::before{display:none}
 }
-}
-
-/* ===== ACRÉSCIMO: grafismo ambiente (losango) nas seções "sobre" e "historia" =====
-   Camada puramente decorativa via background-image (nunca sobrepõe texto),
-   linguagem geométrica abstrata já aprovada em ICET/CMDDI/COOPIMS/VERTTI,
-   adaptada à paleta do FOCAMS. Não altera nenhuma regra ou elemento existente. */
-#sobre, #historia{
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 3 L61 32 L32 61 L3 32 Z' fill='none' stroke='%23C9973F' stroke-width='1' opacity='.28'/%3E%3C/svg%3E");
-  background-repeat:repeat;
-  background-size:64px 64px;
-  background-position:0 0;
-  animation:focamsGrafismoDrift 70s linear infinite;
-}
-#historia{
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 3 L61 32 L32 61 L3 32 Z' fill='none' stroke='%232F7D42' stroke-width='1' opacity='.22'/%3E%3C/svg%3E");
-}
-@keyframes focamsGrafismoDrift{ from{background-position:0 0} to{background-position:128px 128px} }
-@media (prefers-reduced-motion: reduce){
-  #sobre, #historia{animation:none}
-}
-.focams-amb-orb{
-  display:none; position:absolute; top:18%; width:120px; height:120px; border-radius:50%;
-  filter:blur(34px); opacity:.22; pointer-events:none; z-index:0;
-  animation:focamsAmbFloat 16s ease-in-out infinite;
-}
-.focams-amb-orb-a{left:24px; background:var(--folha-luz)}
-.focams-amb-orb-b{right:24px; top:52%; background:var(--agua-luz); animation-delay:-8s}
-@keyframes focamsAmbFloat{0%,100%{transform:translateY(0)} 50%{transform:translateY(-24px)}}
-@media (min-width:1600px){ .focams-amb-orb{display:block} }
-@media (prefers-reduced-motion: reduce){ .focams-amb-orb{animation:none} }
-
-/* ===== ACRÉSCIMO: iconografia Terena (grafismo geométrico) em marca d'água e ornamentos de canto =====
-   Mesmo símbolo/geometria já aprovado e em uso no site do ICET (losango aninhado, linguagem abstrata,
-   sem apropriação de motivo específico de nenhuma etnia). Camada puramente decorativa e aditiva. */
-.focams-marca-dagua, .focams-orn{ max-width:100%; box-sizing:border-box; }
-.focams-marca-dagua{ max-width:640px !important; max-height:640px !important; }
-.focams-orn{ max-width:76px !important; max-height:76px !important; }
-
-.focams-marca-dagua{
-  position:absolute; z-index:0; top:50%; left:50%; width:640px; height:640px;
-  transform:translate(-50%,-50%); color:var(--ouro); opacity:.07; pointer-events:none;
-  animation:focamsGrafismoGirar 90s linear infinite;
-}
-@keyframes focamsGrafismoGirar{ from{transform:translate(-50%,-50%) rotate(0)} to{transform:translate(-50%,-50%) rotate(360deg)} }
-
-.focams-orn{
-  position:absolute; z-index:0; width:76px; height:76px; color:var(--ouro); opacity:.7; pointer-events:none;
-  filter:drop-shadow(0 0 6px rgba(201,151,63,.35));
-  animation:focamsOrnPulso 5s ease-in-out infinite;
-}
-@media (max-width:640px){ .focams-orn{width:44px !important; height:44px !important} }
-.focams-orn-tl{top:14px; left:14px;}
-.focams-orn-tr{top:14px; right:14px; transform:rotate(90deg);}
-.focams-orn-br{bottom:14px; right:14px; transform:rotate(180deg);}
-.focams-orn-bl{bottom:14px; left:14px; transform:rotate(270deg);}
-@keyframes focamsOrnPulso{ 0%,100%{opacity:.55} 50%{opacity:.85} }
-
-.sec-alt .focams-marca-dagua, .sec-alt .focams-orn{ color:var(--folha) }
-
-@media (prefers-reduced-motion: reduce){
-  .focams-marca-dagua, .focams-orn{ animation:none; }
-}
-
-/* ===== ACRÉSCIMO: friso ornamental (espiral + flor de quatro pétalas), desenho vetorial genérico
-   inspirado na composição indicada por Germano — sem referência a etnia específica */
-.focams-friso{ width:100%; max-width:640px; margin:0 auto; padding:10px 24px; color:var(--ouro); opacity:.55; }
-.focams-friso svg{ display:block; width:100%; height:26px; }
-
-/* ===== ACRESCIMO: divisor de anéis 3D giratórios (colar de contas em forma de anéis reais) */
-.focams-aneis3d-wrap{position:relative; width:100%; height:150px; overflow:hidden; background:linear-gradient(180deg, transparent, rgba(22,60,44,.03), transparent)}
-.focams-aneis3d-wrap canvas{width:100%; height:100%; display:block}
-@media (max-width:640px){ .focams-aneis3d-wrap{height:100px} }
 </style>
 </head>
 <body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="focams-grafismo" viewBox="0 0 120 120">
-    <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
-      <path d="M10 60 L60 10 L110 60 L60 110 Z"/>
-      <path d="M30 60 L60 30 L90 60 L60 90 Z"/>
-      <path d="M48 60 L60 48 L72 60 L60 72 Z"/>
-      <path d="M10 60 L30 60 M90 60 L110 60 M60 10 L60 30 M60 90 L60 110"/>
-      <path d="M18 42 L42 18 M78 18 L102 42 M102 78 L78 102 M42 102 L18 78" stroke-width="1.6"/>
-    </g>
-  </symbol>
-</svg>
 
 <div id="loading">
   <div class="loading-anel" aria-hidden="true"></div>
@@ -825,29 +764,7 @@ footer a:hover{color:var(--ouro)}
 </section>
 
 <div class="zig zig-indigena" aria-hidden="true"><svg viewBox="0 0 640 26" preserveAspectRatio="none"><path d="M0,13 L20,2 L40,24 L60,2 L80,24 L100,2 L120,24 L140,2 L160,24 L180,2 L200,24 L220,2 L240,24 L260,2 L280,24 L300,2 L320,24 L340,2 L360,24 L380,2 L400,24 L420,2 L440,24 L460,2 L480,24 L500,2 L520,24 L540,2 L560,24 L580,2 L600,24 L620,2 L640,24"/></svg></div>
-<div class="focams-aneis3d-wrap" aria-label="divisor decorativo"><canvas id="focams-aneis3d-1" aria-hidden="true"></canvas></div>
-<div class="focams-friso" aria-hidden="true"><svg viewBox="0 0 640 40" preserveAspectRatio="xMidYMid meet">
-  <g fill="none" stroke="currentColor" stroke-linecap="round">
-    <path d="M215 20 C215 8,233 8,233 20 C233 30,221 30,221 22 C221 16,227 16,227 20" stroke-width="2"/>
-    <path d="M425 20 C425 8,407 8,407 20 C407 30,419 30,419 22 C419 16,413 16,413 20" stroke-width="2"/>
-    <path d="M0 20 H195 M445 20 H640" stroke-width="1" opacity=".5"/>
-    <g stroke-width="2">
-      <ellipse cx="320" cy="10" rx="5" ry="10"/>
-      <ellipse cx="320" cy="30" rx="5" ry="10"/>
-      <ellipse cx="310" cy="20" rx="10" ry="5"/>
-      <ellipse cx="330" cy="20" rx="10" ry="5"/>
-    </g>
-    <circle cx="320" cy="20" r="3" fill="currentColor" stroke="none"/>
-  </g>
-</svg></div>
 <section class="sec" id="sobre">
-  <div class="focams-amb-orb focams-amb-orb-a" aria-hidden="true"></div>
-  <div class="focams-amb-orb focams-amb-orb-b" aria-hidden="true"></div>
-  <svg class="focams-marca-dagua" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
-  <svg class="focams-orn focams-orn-tl" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
-  <svg class="focams-orn focams-orn-tr" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
-  <svg class="focams-orn focams-orn-bl" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
-  <svg class="focams-orn focams-orn-br" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
   <div class="wrap">
     <p class="rotulo reveal" data-i18n="sobre_rotulo">O Fórum</p>
     <h2 class="titulo-sec reveal" data-i18n="sobre_titulo">Representação direta, sem atravessadores.</h2>
@@ -858,6 +775,18 @@ footer a:hover{color:var(--ouro)}
         <p style="font-size:1.02rem; line-height:1.85; color:var(--carvao); margin-top:18px" data-i18n="sobre_p2">Toda decisão nasce na Assembleia Geral, onde cada associado tem voz e voto, e se sustenta numa Diretoria Executiva e num Conselho Fiscal eleitos diretamente pelos caciques, para um mandato de quatro anos.</p>
       </div>
       <div class="sobre-fatos reveal">
+        <div class="sobre-roda-wrap" aria-hidden="true">
+          <svg class="sobre-roda-svg" viewBox="0 0 210 210">
+            <circle class="sobre-roda-anel-ext" cx="105" cy="105" r="92"/>
+            <circle class="sobre-roda-anel-int" cx="105" cy="105" r="66"/>
+            <circle class="sobre-roda-ponto" cx="105" cy="13" r="4" style="animation-delay:0s"/>
+            <circle class="sobre-roda-ponto" cx="197" cy="105" r="4" style="animation-delay:.8s"/>
+            <circle class="sobre-roda-ponto" cx="105" cy="197" r="4" style="animation-delay:1.6s"/>
+            <circle class="sobre-roda-ponto" cx="13" cy="105" r="4" style="animation-delay:2.4s"/>
+            <text class="sobre-roda-centro" x="105" y="101" text-anchor="middle" data-i18n="sobre_roda_l1">FÓRUM DOS</text>
+            <text class="sobre-roda-centro" x="105" y="115" text-anchor="middle" data-i18n="sobre_roda_l2">CACIQUES</text>
+          </svg>
+        </div>
         <div class="fato"><span class="fato-n" data-count="2017" data-suffix="">0</span><span class="fato-l" data-i18n="sobre_fato1">Ano de fundação, em Aquidauana/MS</span></div>
         <div class="fato"><span class="fato-n" data-count="74" data-suffix=".000+">0</span><span class="fato-l" data-i18n="sobre_fato2">Indígenas representados em Mato Grosso do Sul</span></div>
         <div class="fato"><span class="fato-n" data-count="3" data-suffix="">0</span><span class="fato-l" data-i18n="sobre_fato3">Órgãos estatutários: Assembleia, Diretoria, Conselho Fiscal</span></div>
@@ -967,28 +896,7 @@ footer a:hover{color:var(--ouro)}
 </section>
 
 <div class="faixa3d-wrap" aria-label="divisor decorativo"><canvas id="faixa3d" aria-hidden="true"></canvas></div>
-<div class="focams-friso" aria-hidden="true"><svg viewBox="0 0 640 40" preserveAspectRatio="xMidYMid meet">
-  <g fill="none" stroke="currentColor" stroke-linecap="round">
-    <path d="M215 20 C215 8,233 8,233 20 C233 30,221 30,221 22 C221 16,227 16,227 20" stroke-width="2"/>
-    <path d="M425 20 C425 8,407 8,407 20 C407 30,419 30,419 22 C419 16,413 16,413 20" stroke-width="2"/>
-    <path d="M0 20 H195 M445 20 H640" stroke-width="1" opacity=".5"/>
-    <g stroke-width="2">
-      <ellipse cx="320" cy="10" rx="5" ry="10"/>
-      <ellipse cx="320" cy="30" rx="5" ry="10"/>
-      <ellipse cx="310" cy="20" rx="10" ry="5"/>
-      <ellipse cx="330" cy="20" rx="10" ry="5"/>
-    </g>
-    <circle cx="320" cy="20" r="3" fill="currentColor" stroke="none"/>
-  </g>
-</svg></div>
 <section class="sec sec-alt" id="historia">
-  <div class="focams-amb-orb focams-amb-orb-a" aria-hidden="true"></div>
-  <div class="focams-amb-orb focams-amb-orb-b" aria-hidden="true"></div>
-  <svg class="focams-marca-dagua" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
-  <svg class="focams-orn focams-orn-tl" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
-  <svg class="focams-orn focams-orn-tr" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
-  <svg class="focams-orn focams-orn-bl" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
-  <svg class="focams-orn focams-orn-br" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
   <div class="wrap">
     <p class="rotulo reveal" data-i18n="hist_rotulo">Linha do tempo</p>
     <h2 class="titulo-sec reveal" data-i18n="hist_titulo">De 2017 até a roda de hoje.</h2>
@@ -1064,26 +972,7 @@ footer a:hover{color:var(--ouro)}
 </section>
 
 <div class="zig" aria-hidden="true"><svg viewBox="0 0 640 26" preserveAspectRatio="none"><path d="M0,13 L20,2 L40,24 L60,2 L80,24 L100,2 L120,24 L140,2 L160,24 L180,2 L200,24 L220,2 L240,24 L260,2 L280,24 L300,2 L320,24 L340,2 L360,24 L380,2 L400,24 L420,2 L440,24 L460,2 L480,24 L500,2 L520,24 L540,2 L560,24 L580,2 L600,24 L620,2 L640,24"/></svg></div>
-<div class="focams-friso" aria-hidden="true"><svg viewBox="0 0 640 40" preserveAspectRatio="xMidYMid meet">
-  <g fill="none" stroke="currentColor" stroke-linecap="round">
-    <path d="M215 20 C215 8,233 8,233 20 C233 30,221 30,221 22 C221 16,227 16,227 20" stroke-width="2"/>
-    <path d="M425 20 C425 8,407 8,407 20 C407 30,419 30,419 22 C419 16,413 16,413 20" stroke-width="2"/>
-    <path d="M0 20 H195 M445 20 H640" stroke-width="1" opacity=".5"/>
-    <g stroke-width="2">
-      <ellipse cx="320" cy="10" rx="5" ry="10"/>
-      <ellipse cx="320" cy="30" rx="5" ry="10"/>
-      <ellipse cx="310" cy="20" rx="10" ry="5"/>
-      <ellipse cx="330" cy="20" rx="10" ry="5"/>
-    </g>
-    <circle cx="320" cy="20" r="3" fill="currentColor" stroke="none"/>
-  </g>
-</svg></div>
 <section class="sec" id="documentos">
-  <svg class="focams-marca-dagua" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
-  <svg class="focams-orn focams-orn-tl" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
-  <svg class="focams-orn focams-orn-tr" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
-  <svg class="focams-orn focams-orn-bl" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
-  <svg class="focams-orn focams-orn-br" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
   <div class="wrap">
     <p class="rotulo reveal" data-i18n="doc_rotulo">Registro e transparência</p>
     <h2 class="titulo-sec reveal" data-i18n="doc_titulo">Documentos oficiais.</h2>
@@ -1119,26 +1008,7 @@ footer a:hover{color:var(--ouro)}
 </section>
 
 <div class="zig" aria-hidden="true"><svg viewBox="0 0 640 26" preserveAspectRatio="none"><path d="M0,13 L20,2 L40,24 L60,2 L80,24 L100,2 L120,24 L140,2 L160,24 L180,2 L200,24 L220,2 L240,24 L260,2 L280,24 L300,2 L320,24 L340,2 L360,24 L380,2 L400,24 L420,2 L440,24 L460,2 L480,24 L500,2 L520,24 L540,2 L560,24 L580,2 L600,24 L620,2 L640,24"/></svg></div>
-<div class="focams-friso" aria-hidden="true"><svg viewBox="0 0 640 40" preserveAspectRatio="xMidYMid meet">
-  <g fill="none" stroke="currentColor" stroke-linecap="round">
-    <path d="M215 20 C215 8,233 8,233 20 C233 30,221 30,221 22 C221 16,227 16,227 20" stroke-width="2"/>
-    <path d="M425 20 C425 8,407 8,407 20 C407 30,419 30,419 22 C419 16,413 16,413 20" stroke-width="2"/>
-    <path d="M0 20 H195 M445 20 H640" stroke-width="1" opacity=".5"/>
-    <g stroke-width="2">
-      <ellipse cx="320" cy="10" rx="5" ry="10"/>
-      <ellipse cx="320" cy="30" rx="5" ry="10"/>
-      <ellipse cx="310" cy="20" rx="10" ry="5"/>
-      <ellipse cx="330" cy="20" rx="10" ry="5"/>
-    </g>
-    <circle cx="320" cy="20" r="3" fill="currentColor" stroke="none"/>
-  </g>
-</svg></div>
 <section class="sec" id="legislacao">
-  <svg class="focams-marca-dagua" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
-  <svg class="focams-orn focams-orn-tl" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
-  <svg class="focams-orn focams-orn-tr" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
-  <svg class="focams-orn focams-orn-bl" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
-  <svg class="focams-orn focams-orn-br" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
   <div class="wrap">
     <p class="rotulo reveal" data-i18n="leg_rotulo">Base legal</p>
     <h2 class="titulo-sec reveal" data-i18n="leg_titulo">O círculo de direitos.</h2>
@@ -1675,78 +1545,6 @@ footer a:hover{color:var(--ouro)}
     });
   }
 
-  /* ===== ACRESCIMO: anéis 3D giratórios (mesma linguagem do "colar de contas" do hero,
-     aqui como anéis reais via THREE.TorusGeometry) — divisores decorativos para as
-     seções que ainda não tinham nenhum efeito tridimensional. Função nova e independente,
-     não toca em nenhuma função já existente (contas3d/faixa3d permanecem intactas). */
-  if (window.THREE){
-    var telaEstreita = matchMedia('(max-width:640px)').matches;
-    var semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.querySelectorAll('.focams-aneis3d-wrap').forEach(function(wrap){
-      var canvasEl = wrap.querySelector('canvas');
-      if (!canvasEl) return;
-      var cena = new THREE.Scene();
-      var camera = new THREE.PerspectiveCamera(45, 1, .1, 100);
-      camera.position.set(0, 0, 11);
-      var renderer;
-      try { renderer = new THREE.WebGLRenderer({canvas:canvasEl, alpha:true, antialias:!telaEstreita}); }
-      catch(e){ return; }
-      // celular: pixelRatio mais baixo poupa GPU/bateria; desktop mantém nitidez
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, telaEstreita ? 1.5 : 2));
-
-      var coresAneis = [0xC9973F, 0x2F7D42, 0x1D7A93, 0xB5602A];
-      var aneis = [];
-      // menos anéis e geometria mais simples em tela estreita = mesmo efeito, mais leve no celular
-      var total = telaEstreita ? 4 : 7;
-      var segmentos = telaEstreita ? 24 : 48;
-      for (var i=0;i<total;i++){
-        var geo = new THREE.TorusGeometry(.85, .16, 12, segmentos);
-        var mat = new THREE.MeshStandardMaterial({color:coresAneis[i%coresAneis.length], roughness:.35, metalness:.25});
-        var m = new THREE.Mesh(geo, mat);
-        m.position.x = (i - (total-1)/2) * 1.55;
-        m.userData.fase = i*0.6;
-        aneis.push(m);
-        cena.add(m);
-      }
-      cena.add(new THREE.AmbientLight(0xffffff, .8));
-      var luzAneis = new THREE.DirectionalLight(0xffffff, .9); luzAneis.position.set(3,6,8); cena.add(luzAneis);
-
-      function redimensionarAneis(){
-        var w = wrap.clientWidth, h = wrap.clientHeight;
-        if (!w || !h) return;
-        camera.aspect = w/h; camera.updateProjectionMatrix();
-        renderer.setSize(w, h, false);
-        var escala = Math.max(.55, Math.min(1, w/900));
-        cena.scale.set(escala, escala, escala);
-      }
-      redimensionarAneis();
-      window.addEventListener('resize', redimensionarAneis);
-
-      // só anima/renderiza quando o divisor está visível na tela: essencial no celular,
-      // onde a rolagem passa por muitos efeitos e cada frame renderizado consome bateria
-      var visivel = true;
-      if ('IntersectionObserver' in window){
-        new IntersectionObserver(function(entradas){
-          visivel = entradas[0].isIntersecting;
-        }, {threshold:.01}).observe(wrap);
-      }
-
-      function animarAneis(t){
-        if (visivel){
-          if (!semMovimento){
-            aneis.forEach(function(m){
-              m.rotation.y = t*0.0011 + m.userData.fase;
-              m.rotation.x = .5 + Math.sin(t*0.0006 + m.userData.fase)*.25;
-            });
-          }
-          renderer.render(cena, camera);
-        }
-        requestAnimationFrame(animarAneis);
-      }
-      requestAnimationFrame(animarAneis);
-    });
-  }
-
   })();
 </script>
 
@@ -1801,6 +1599,8 @@ footer a:hover{color:var(--ouro)}
       sobre_lead: {pt:'A Organização Indígena Fórum dos Caciques de Mato Grosso do Sul, o FOCAMS, nasceu para que os próprios caciques falassem por si, diante do poder público e da sociedade, sem que ONGs, órgãos ou pessoas alheias às aldeias falassem em seu nome.', en:'The Indigenous Organization Forum of Chiefs of Mato Grosso do Sul, FOCAMS, was created so that chiefs could speak for themselves before public authorities and society, without NGOs, agencies or outsiders speaking on their behalf.', es:'La Organización Indígena Foro de Caciques de Mato Grosso do Sul, el FOCAMS, nació para que los propios caciques hablaran por sí mismos ante el poder público y la sociedad, sin que ONG, organismos o personas ajenas a las aldeas hablaran en su nombre.', fr:'L\'Organisation Autochtone Forum des Caciques du Mato Grosso do Sul, le FOCAMS, est née pour que les caciques eux-mêmes s\'expriment devant les pouvoirs publics et la société, sans que des ONG, organismes ou personnes étrangères aux villages ne parlent en leur nom.'},
       sobre_p1: {pt:'Sociedade civil, apartidária, sem finalidade econômica, fundada em <strong>1º de setembro de 2017</strong>, com sede própria em Aquidauana/MS. O FOCAMS se propõe a representar os indígenas de todo o Estado, congregando cada etnia para que reivindiquem, em conjunto, políticas de agricultura, pecuária, extrativismo, artesanato, educação, saúde, meio ambiente e moradia.', en:'A non-partisan, not-for-profit civil society organization, founded on <strong>September 1, 2017</strong>, with its own headquarters in Aquidauana/MS. FOCAMS represents Indigenous peoples throughout the State, bringing every ethnic group together to jointly advocate for agriculture, livestock, extractivism, handicrafts, education, health, environment and housing policies.', es:'Sociedad civil, apartidista, sin fines de lucro, fundada el <strong>1 de septiembre de 2017</strong>, con sede propia en Aquidauana/MS. El FOCAMS se propone representar a los indígenas de todo el Estado, reuniendo a cada etnia para reivindicar, en conjunto, políticas de agricultura, ganadería, extractivismo, artesanía, educación, salud, medio ambiente y vivienda.', fr:'Société civile, apolitique, à but non lucratif, fondée le <strong>1er septembre 2017</strong>, avec son propre siège à Aquidauana/MS. Le FOCAMS se propose de représenter les autochtones de tout l\'État, rassemblant chaque ethnie pour revendiquer ensemble des politiques d\'agriculture, d\'élevage, d\'extractivisme, d\'artisanat, d\'éducation, de santé, d\'environnement et de logement.'},
       sobre_p2: {pt:'Toda decisão nasce na Assembleia Geral, onde cada associado tem voz e voto, e se sustenta numa Diretoria Executiva e num Conselho Fiscal eleitos diretamente pelos caciques, para um mandato de quatro anos.', en:'Every decision originates in the General Assembly, where each member has voice and vote, and rests on an Executive Board and a Fiscal Council elected directly by the chiefs for a four-year term.', es:'Toda decisión nace en la Asamblea General, donde cada asociado tiene voz y voto, y se sustenta en una Directiva Ejecutiva y un Consejo Fiscal elegidos directamente por los caciques, para un mandato de cuatro años.', fr:'Chaque décision naît au sein de l\'Assemblée Générale, où chaque membre a voix et vote, et repose sur un Conseil Exécutif et un Conseil Fiscal élus directement par les caciques pour un mandat de quatre ans.'},
+      sobre_roda_l1: {pt:'FÓRUM DOS', en:'FORUM OF', es:'FORO DE', fr:'FORUM DES'},
+      sobre_roda_l2: {pt:'CACIQUES', en:'CHIEFS', es:'CACIQUES', fr:'CHEFS'},
       sobre_fato1: {pt:'Ano de fundação, em Aquidauana/MS', en:'Year founded, in Aquidauana/MS', es:'Año de fundación, en Aquidauana/MS', fr:'Année de fondation, à Aquidauana/MS'},
       sobre_fato2: {pt:'Indígenas representados em Mato Grosso do Sul', en:'Indigenous people represented in Mato Grosso do Sul', es:'Indígenas representados en Mato Grosso do Sul', fr:'Autochtones représentés dans le Mato Grosso do Sul'},
       sobre_fato3: {pt:'Órgãos estatutários: Assembleia, Diretoria, Conselho Fiscal', en:'Statutory bodies: Assembly, Board, Fiscal Council', es:'Órganos estatutarios: Asamblea, Directiva, Consejo Fiscal', fr:'Organes statutaires : Assemblée, Conseil, Conseil Fiscal'},
