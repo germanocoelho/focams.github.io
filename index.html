@@ -1680,6 +1680,8 @@ footer a:hover{color:var(--ouro)}
      seções que ainda não tinham nenhum efeito tridimensional. Função nova e independente,
      não toca em nenhuma função já existente (contas3d/faixa3d permanecem intactas). */
   if (window.THREE){
+    var telaEstreita = matchMedia('(max-width:640px)').matches;
+    var semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.querySelectorAll('.focams-aneis3d-wrap').forEach(function(wrap){
       var canvasEl = wrap.querySelector('canvas');
       if (!canvasEl) return;
@@ -1687,15 +1689,18 @@ footer a:hover{color:var(--ouro)}
       var camera = new THREE.PerspectiveCamera(45, 1, .1, 100);
       camera.position.set(0, 0, 11);
       var renderer;
-      try { renderer = new THREE.WebGLRenderer({canvas:canvasEl, alpha:true, antialias:true}); }
+      try { renderer = new THREE.WebGLRenderer({canvas:canvasEl, alpha:true, antialias:!telaEstreita}); }
       catch(e){ return; }
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+      // celular: pixelRatio mais baixo poupa GPU/bateria; desktop mantém nitidez
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, telaEstreita ? 1.5 : 2));
 
       var coresAneis = [0xC9973F, 0x2F7D42, 0x1D7A93, 0xB5602A];
       var aneis = [];
-      var total = 7;
+      // menos anéis e geometria mais simples em tela estreita = mesmo efeito, mais leve no celular
+      var total = telaEstreita ? 4 : 7;
+      var segmentos = telaEstreita ? 24 : 48;
       for (var i=0;i<total;i++){
-        var geo = new THREE.TorusGeometry(.85, .16, 16, 48);
+        var geo = new THREE.TorusGeometry(.85, .16, 12, segmentos);
         var mat = new THREE.MeshStandardMaterial({color:coresAneis[i%coresAneis.length], roughness:.35, metalness:.25});
         var m = new THREE.Mesh(geo, mat);
         m.position.x = (i - (total-1)/2) * 1.55;
@@ -1717,12 +1722,25 @@ footer a:hover{color:var(--ouro)}
       redimensionarAneis();
       window.addEventListener('resize', redimensionarAneis);
 
+      // só anima/renderiza quando o divisor está visível na tela: essencial no celular,
+      // onde a rolagem passa por muitos efeitos e cada frame renderizado consome bateria
+      var visivel = true;
+      if ('IntersectionObserver' in window){
+        new IntersectionObserver(function(entradas){
+          visivel = entradas[0].isIntersecting;
+        }, {threshold:.01}).observe(wrap);
+      }
+
       function animarAneis(t){
-        aneis.forEach(function(m){
-          m.rotation.y = t*0.0011 + m.userData.fase;
-          m.rotation.x = .5 + Math.sin(t*0.0006 + m.userData.fase)*.25;
-        });
-        renderer.render(cena, camera);
+        if (visivel){
+          if (!semMovimento){
+            aneis.forEach(function(m){
+              m.rotation.y = t*0.0011 + m.userData.fase;
+              m.rotation.x = .5 + Math.sin(t*0.0006 + m.userData.fase)*.25;
+            });
+          }
+          renderer.render(cena, camera);
+        }
         requestAnimationFrame(animarAneis);
       }
       requestAnimationFrame(animarAneis);
