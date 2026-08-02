@@ -606,6 +606,35 @@ footer a:hover{color:var(--ouro)}
 @media (hover:none){
   .holofote::before{display:none}
 }
+
+/* ===== ACRÉSCIMO: grafismo ambiente (losango) nas seções "sobre" e "historia" =====
+   Camada puramente decorativa via background-image (nunca sobrepõe texto),
+   linguagem geométrica abstrata já aprovada em ICET/CMDDI/COOPIMS/VERTTI,
+   adaptada à paleta do FOCAMS. Não altera nenhuma regra ou elemento existente. */
+#sobre, #historia{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 3 L61 32 L32 61 L3 32 Z' fill='none' stroke='%23C9973F' stroke-width='1' opacity='.28'/%3E%3C/svg%3E");
+  background-repeat:repeat;
+  background-size:64px 64px;
+  background-position:0 0;
+  animation:focamsGrafismoDrift 70s linear infinite;
+}
+#historia{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 3 L61 32 L32 61 L3 32 Z' fill='none' stroke='%232F7D42' stroke-width='1' opacity='.22'/%3E%3C/svg%3E");
+}
+@keyframes focamsGrafismoDrift{ from{background-position:0 0} to{background-position:128px 128px} }
+@media (prefers-reduced-motion: reduce){
+  #sobre, #historia{animation:none}
+}
+.focams-amb-orb{
+  display:none; position:absolute; top:18%; width:120px; height:120px; border-radius:50%;
+  filter:blur(34px); opacity:.22; pointer-events:none; z-index:0;
+  animation:focamsAmbFloat 16s ease-in-out infinite;
+}
+.focams-amb-orb-a{left:24px; background:var(--folha-luz)}
+.focams-amb-orb-b{right:24px; top:52%; background:var(--agua-luz); animation-delay:-8s}
+@keyframes focamsAmbFloat{0%,100%{transform:translateY(0)} 50%{transform:translateY(-24px)}}
+@media (min-width:1600px){ .focams-amb-orb{display:block} }
+@media (prefers-reduced-motion: reduce){ .focams-amb-orb{animation:none} }
 </style>
 </head>
 <body>
@@ -742,6 +771,8 @@ footer a:hover{color:var(--ouro)}
 
 <div class="zig zig-indigena" aria-hidden="true"><svg viewBox="0 0 640 26" preserveAspectRatio="none"><path d="M0,13 L20,2 L40,24 L60,2 L80,24 L100,2 L120,24 L140,2 L160,24 L180,2 L200,24 L220,2 L240,24 L260,2 L280,24 L300,2 L320,24 L340,2 L360,24 L380,2 L400,24 L420,2 L440,24 L460,2 L480,24 L500,2 L520,24 L540,2 L560,24 L580,2 L600,24 L620,2 L640,24"/></svg></div>
 <section class="sec" id="sobre">
+  <div class="focams-amb-orb focams-amb-orb-a" aria-hidden="true"></div>
+  <div class="focams-amb-orb focams-amb-orb-b" aria-hidden="true"></div>
   <div class="wrap">
     <p class="rotulo reveal" data-i18n="sobre_rotulo">O Fórum</p>
     <h2 class="titulo-sec reveal" data-i18n="sobre_titulo">Representação direta, sem atravessadores.</h2>
@@ -862,6 +893,8 @@ footer a:hover{color:var(--ouro)}
 
 <div class="faixa3d-wrap" aria-label="divisor decorativo"><canvas id="faixa3d" aria-hidden="true"></canvas></div>
 <section class="sec sec-alt" id="historia">
+  <div class="focams-amb-orb focams-amb-orb-a" aria-hidden="true"></div>
+  <div class="focams-amb-orb focams-amb-orb-b" aria-hidden="true"></div>
   <div class="wrap">
     <p class="rotulo reveal" data-i18n="hist_rotulo">Linha do tempo</p>
     <h2 class="titulo-sec reveal" data-i18n="hist_titulo">De 2017 até a roda de hoje.</h2>
