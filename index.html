@@ -635,9 +635,53 @@ footer a:hover{color:var(--ouro)}
 @keyframes focamsAmbFloat{0%,100%{transform:translateY(0)} 50%{transform:translateY(-24px)}}
 @media (min-width:1600px){ .focams-amb-orb{display:block} }
 @media (prefers-reduced-motion: reduce){ .focams-amb-orb{animation:none} }
+
+/* ===== ACRÉSCIMO: iconografia Terena (grafismo geométrico) em marca d'água e ornamentos de canto =====
+   Mesmo símbolo/geometria já aprovado e em uso no site do ICET (losango aninhado, linguagem abstrata,
+   sem apropriação de motivo específico de nenhuma etnia). Camada puramente decorativa e aditiva. */
+.focams-marca-dagua, .focams-orn{ max-width:100%; box-sizing:border-box; }
+.focams-marca-dagua{ max-width:640px !important; max-height:640px !important; }
+.focams-orn{ max-width:76px !important; max-height:76px !important; }
+
+.focams-marca-dagua{
+  position:absolute; z-index:0; top:50%; left:50%; width:640px; height:640px;
+  transform:translate(-50%,-50%); color:var(--ouro); opacity:.07; pointer-events:none;
+  animation:focamsGrafismoGirar 90s linear infinite;
+}
+@keyframes focamsGrafismoGirar{ from{transform:translate(-50%,-50%) rotate(0)} to{transform:translate(-50%,-50%) rotate(360deg)} }
+
+.focams-orn{
+  position:absolute; z-index:0; width:76px; height:76px; color:var(--ouro); opacity:.7; pointer-events:none;
+  filter:drop-shadow(0 0 6px rgba(201,151,63,.35));
+  animation:focamsOrnPulso 5s ease-in-out infinite;
+}
+@media (max-width:640px){ .focams-orn{width:44px !important; height:44px !important} }
+.focams-orn-tl{top:14px; left:14px;}
+.focams-orn-tr{top:14px; right:14px; transform:rotate(90deg);}
+.focams-orn-br{bottom:14px; right:14px; transform:rotate(180deg);}
+.focams-orn-bl{bottom:14px; left:14px; transform:rotate(270deg);}
+@keyframes focamsOrnPulso{ 0%,100%{opacity:.55} 50%{opacity:.85} }
+
+.sec-alt .focams-marca-dagua, .sec-alt .focams-orn{ color:var(--folha) }
+
+@media (prefers-reduced-motion: reduce){
+  .focams-marca-dagua, .focams-orn{ animation:none; }
+}
 </style>
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="focams-grafismo" viewBox="0 0 120 120">
+    <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M10 60 L60 10 L110 60 L60 110 Z"/>
+      <path d="M30 60 L60 30 L90 60 L60 90 Z"/>
+      <path d="M48 60 L60 48 L72 60 L60 72 Z"/>
+      <path d="M10 60 L30 60 M90 60 L110 60 M60 10 L60 30 M60 90 L60 110"/>
+      <path d="M18 42 L42 18 M78 18 L102 42 M102 78 L78 102 M42 102 L18 78" stroke-width="1.6"/>
+    </g>
+  </symbol>
+</svg>
 
 <div id="loading">
   <div class="loading-anel" aria-hidden="true"></div>
@@ -773,6 +817,11 @@ footer a:hover{color:var(--ouro)}
 <section class="sec" id="sobre">
   <div class="focams-amb-orb focams-amb-orb-a" aria-hidden="true"></div>
   <div class="focams-amb-orb focams-amb-orb-b" aria-hidden="true"></div>
+  <svg class="focams-marca-dagua" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
+  <svg class="focams-orn focams-orn-tl" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
+  <svg class="focams-orn focams-orn-tr" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
+  <svg class="focams-orn focams-orn-bl" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
+  <svg class="focams-orn focams-orn-br" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
   <div class="wrap">
     <p class="rotulo reveal" data-i18n="sobre_rotulo">O Fórum</p>
     <h2 class="titulo-sec reveal" data-i18n="sobre_titulo">Representação direta, sem atravessadores.</h2>
@@ -895,6 +944,11 @@ footer a:hover{color:var(--ouro)}
 <section class="sec sec-alt" id="historia">
   <div class="focams-amb-orb focams-amb-orb-a" aria-hidden="true"></div>
   <div class="focams-amb-orb focams-amb-orb-b" aria-hidden="true"></div>
+  <svg class="focams-marca-dagua" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
+  <svg class="focams-orn focams-orn-tl" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
+  <svg class="focams-orn focams-orn-tr" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
+  <svg class="focams-orn focams-orn-bl" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
+  <svg class="focams-orn focams-orn-br" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
   <div class="wrap">
     <p class="rotulo reveal" data-i18n="hist_rotulo">Linha do tempo</p>
     <h2 class="titulo-sec reveal" data-i18n="hist_titulo">De 2017 até a roda de hoje.</h2>
@@ -971,6 +1025,11 @@ footer a:hover{color:var(--ouro)}
 
 <div class="zig" aria-hidden="true"><svg viewBox="0 0 640 26" preserveAspectRatio="none"><path d="M0,13 L20,2 L40,24 L60,2 L80,24 L100,2 L120,24 L140,2 L160,24 L180,2 L200,24 L220,2 L240,24 L260,2 L280,24 L300,2 L320,24 L340,2 L360,24 L380,2 L400,24 L420,2 L440,24 L460,2 L480,24 L500,2 L520,24 L540,2 L560,24 L580,2 L600,24 L620,2 L640,24"/></svg></div>
 <section class="sec" id="documentos">
+  <svg class="focams-marca-dagua" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
+  <svg class="focams-orn focams-orn-tl" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
+  <svg class="focams-orn focams-orn-tr" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
+  <svg class="focams-orn focams-orn-bl" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
+  <svg class="focams-orn focams-orn-br" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
   <div class="wrap">
     <p class="rotulo reveal" data-i18n="doc_rotulo">Registro e transparência</p>
     <h2 class="titulo-sec reveal" data-i18n="doc_titulo">Documentos oficiais.</h2>
@@ -1007,6 +1066,11 @@ footer a:hover{color:var(--ouro)}
 
 <div class="zig" aria-hidden="true"><svg viewBox="0 0 640 26" preserveAspectRatio="none"><path d="M0,13 L20,2 L40,24 L60,2 L80,24 L100,2 L120,24 L140,2 L160,24 L180,2 L200,24 L220,2 L240,24 L260,2 L280,24 L300,2 L320,24 L340,2 L360,24 L380,2 L400,24 L420,2 L440,24 L460,2 L480,24 L500,2 L520,24 L540,2 L560,24 L580,2 L600,24 L620,2 L640,24"/></svg></div>
 <section class="sec" id="legislacao">
+  <svg class="focams-marca-dagua" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
+  <svg class="focams-orn focams-orn-tl" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
+  <svg class="focams-orn focams-orn-tr" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
+  <svg class="focams-orn focams-orn-bl" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
+  <svg class="focams-orn focams-orn-br" viewBox="0 0 120 120" aria-hidden="true"><use href="#focams-grafismo"/></svg>
   <div class="wrap">
     <p class="rotulo reveal" data-i18n="leg_rotulo">Base legal</p>
     <h2 class="titulo-sec reveal" data-i18n="leg_titulo">O círculo de direitos.</h2>
