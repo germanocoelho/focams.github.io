@@ -2135,6 +2135,20 @@ html.fcur-on #cursor-dot, html.fcur-on #cursor-ring{display:none !important}
         <div class="doc-meta">Rua Alberto Romoaldo, nº 69<br>Jardim II · Aquidauana/MS</div>
       </div>
     </div>
+
+    <!-- Documentos da Diretoria: area restrita (repositorio privado focams-dados-privados) -->
+    <div class="dp-acesso"><button type="button" class="vg-adm-link" id="dp-adm-link">Documentos da Diretoria (acesso restrito)</button></div>
+    <div class="dp-painel" id="dp-painel" hidden>
+      <h3>Documentos da Diretoria</h3>
+      <p class="dp-dica">Área restrita aos administradores. Os arquivos ficam no repositório privado <b>focams-dados-privados</b> e não ficam visíveis nem acessíveis a quem visita o site.</p>
+      <div class="dp-lista" id="dp-lista"></div>
+      <div class="dp-envio">
+        <label class="dp-rot" for="dp-arq">Enviar documentos (PDF, imagens ou Word; vários de uma vez)</label>
+        <input type="file" id="dp-arq" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.odt">
+        <button type="button" class="nt-btn" id="dp-enviar">Enviar</button>
+      </div>
+      <p class="dp-status" id="dp-status" hidden></p>
+    </div>
   </div>
 </section>
 
@@ -4995,6 +5009,112 @@ else setTimeout(iniciar, 0);
     if(v>6 && t-ult>70){ ult=t; var r=peca('fc-rastro',CORES[k%4],k%4); k++; r.style.setProperty('--x',x+'px'); r.style.setProperty('--y',y+'px'); r.style.setProperty('--r',(Math.random()*180-90)+'deg'); document.body.appendChild(r); setTimeout(function(){ r.remove(); },950); }
     requestAnimationFrame(q);
   })();
+})();
+</script>
+<style id="dp-estilo">
+.dp-acesso{text-align:center;margin-top:22px}
+.dp-painel{margin-top:18px;background:var(--marfim);border:var(--anel);border-radius:16px;padding:24px 26px;text-align:left}
+.dp-painel h3{margin:0 0 6px;font-family:var(--disp);color:var(--mata)}
+.dp-dica{font-size:.86rem;color:var(--carvao-suave);margin:0 0 14px}
+.dp-item{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(33,24,18,.1)}
+.dp-nome{flex:1 1 260px;font-weight:700;color:var(--carvao);word-break:break-word}
+.dp-tam{font-size:.78rem;color:var(--carvao-suave);min-width:70px}
+.dp-item .nt-btn{padding:7px 12px;font-size:.78rem}
+.dp-vazio{font-size:.86rem;color:var(--carvao-suave)}
+.dp-envio{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px dashed rgba(33,24,18,.2)}
+.dp-rot{flex-basis:100%;font-size:.84rem;font-weight:700}
+.dp-status{margin:12px 0 0;font-size:.86rem;padding:8px 12px;border-radius:10px;background:var(--areia)}
+.dp-status.erro{background:#f6dcd8;color:#7a1d12}
+.dp-status.ok{background:#dcefe0;color:#1e5a2c}
+</style>
+<script>
+/* Documentos da Diretoria: lista, abre, envia e exclui arquivos do repositorio PRIVADO
+   germanocoelho/focams-dados-privados (pasta documentos/), usando o mesmo login da galeria.
+   Nada e gravado no repositorio publico do site. */
+(function(){
+var REPO = 'germanocoelho/focams-dados-privados', PASTA = 'documentos';
+function $(i){ return document.getElementById(i); }
+var painel = $('dp-painel'), lista = $('dp-lista'), st = $('dp-status'), pediu = false;
+if (!painel) return;
+function vg(){ try{ return window.VG_estado ? window.VG_estado() : null; }catch(e){ return null; } }
+function adm(){ var S = vg(); return !!(S && S.adm && S.token); }
+function h(extra){ var o = {'Authorization':'token ' + vg().token, 'Accept':'application/vnd.github+json'}; for (var k in (extra||{})) o[k] = extra[k]; return o; }
+function url(p){ return 'https://api.github.com/repos/' + REPO + '/contents/' + p.split('/').map(encodeURIComponent).join('/'); }
+function esc(x){ return String(x).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function status(tipo, msg){ st.className = 'dp-status ' + (tipo||''); st.textContent = msg || ''; st.hidden = !msg; }
+function tam(n){ return n > 1048576 ? (n/1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n/1024)) + ' KB'; }
+function listar(){
+  lista.innerHTML = '<p class="dp-vazio">Carregando...</p>';
+  return fetch(url(PASTA) + '?t=' + Date.now(), {cache:'no-store', headers:h()}).then(function(r){
+    if (r.status === 404) return fetch('https://api.github.com/repos/' + REPO, {headers:h()}).then(function(q){
+      lista.innerHTML = q.ok ? '<p class="dp-vazio">Nenhum documento enviado ainda.</p>'
+        : '<p class="dp-vazio">Não foi possível acessar o repositório privado <b>' + REPO + '</b>. Verifique se ele existe e se o token do GitHub tem acesso a ele.</p>';
+    });
+    return r.json().then(function(arr){
+      arr = (arr || []).filter(function(x){ return x.type === 'file'; }).sort(function(a,b){ return a.name.localeCompare(b.name, 'pt'); });
+      if (!arr.length){ lista.innerHTML = '<p class="dp-vazio">Nenhum documento enviado ainda.</p>'; return; }
+      lista.innerHTML = arr.map(function(x){
+        return '<div class="dp-item"><span class="dp-nome">' + esc(x.name) + '</span><span class="dp-tam">' + tam(x.size) + '</span>' +
+          '<button type="button" class="nt-btn" data-dp-abrir="' + esc(x.path) + '">Abrir</button>' +
+          '<button type="button" class="nt-btn nt-btn-ghost" data-dp-baixar="' + esc(x.path) + '" data-nome="' + esc(x.name) + '">Baixar</button>' +
+          '<button type="button" class="nt-btn nt-btn-perigo" data-dp-excluir="' + esc(x.path) + '" data-sha="' + esc(x.sha) + '">Excluir</button></div>';
+      }).join('');
+    });
+  }).catch(function(){ lista.innerHTML = '<p class="dp-vazio">Falha de rede ao carregar os documentos.</p>'; });
+}
+function blob(path){
+  return fetch(url(path) + '?t=' + Date.now(), {cache:'no-store', headers:h({'Accept':'application/vnd.github.raw'})})
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.blob(); })
+    .then(function(b){
+      var n = path.toLowerCase(), tipo = n.endsWith('.pdf') ? 'application/pdf' : /\.(jpe?g)$/.test(n) ? 'image/jpeg' : n.endsWith('.png') ? 'image/png' : n.endsWith('.webp') ? 'image/webp' : (b.type || 'application/octet-stream');
+      return new Blob([b], {type:tipo});
+    });
+}
+lista.addEventListener('click', function(e){
+  var a = e.target.closest('[data-dp-abrir]'), d = e.target.closest('[data-dp-baixar]'), x = e.target.closest('[data-dp-excluir]');
+  if (a){ var w = window.open('', '_blank'); status('', 'Abrindo...');
+    blob(a.getAttribute('data-dp-abrir')).then(function(b){ var u = URL.createObjectURL(b); if (w) w.location = u; else location.href = u; status(); })
+      .catch(function(err){ if (w) w.close(); status('erro', 'Não foi possível abrir (' + err.message + ').'); }); }
+  if (d){ status('', 'Baixando...');
+    blob(d.getAttribute('data-dp-baixar')).then(function(b){ var l = document.createElement('a'); l.href = URL.createObjectURL(b); l.download = d.getAttribute('data-nome'); document.body.appendChild(l); l.click(); l.remove(); status(); })
+      .catch(function(err){ status('erro', 'Não foi possível baixar (' + err.message + ').'); }); }
+  if (x){ var p = x.getAttribute('data-dp-excluir'); if (!confirm('Excluir definitivamente "' + p.split('/').pop() + '"?')) return;
+    fetch(url(p), {method:'DELETE', headers:h({'Content-Type':'application/json'}), body:JSON.stringify({message:'Exclui ' + p, sha:x.getAttribute('data-sha')})})
+      .then(function(r){ if (!r.ok) throw new Error(r.status); status('ok', 'Documento excluído.'); listar(); })
+      .catch(function(err){ status('erro', 'Falha ao excluir (' + err.message + ').'); }); }
+});
+function nomeSeguro(n){ return n.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9._-]+/g,'_').replace(/_+/g,'_'); }
+function ler64(f){ return new Promise(function(ok, falha){ var r = new FileReader(); r.onload = function(){ ok(String(r.result).split(',')[1]); }; r.onerror = falha; r.readAsDataURL(f); }); }
+function enviarUm(f){
+  var p = PASTA + '/' + nomeSeguro(f.name);
+  return Promise.all([ler64(f), fetch(url(p) + '?t=' + Date.now(), {cache:'no-store', headers:h()}).then(function(r){ return r.ok ? r.json() : {}; })])
+    .then(function(v){ var b = {message:'Envia ' + p, content:v[0]}; if (v[1] && v[1].sha) b.sha = v[1].sha;
+      return fetch(url(p), {method:'PUT', headers:h({'Content-Type':'application/json'}), body:JSON.stringify(b)}); })
+    .then(function(r){ if (!r.ok) throw new Error(f.name + ': ' + r.status); });
+}
+$('dp-enviar').addEventListener('click', function(){
+  var fs = Array.prototype.slice.call($('dp-arq').files || []);
+  if (!fs.length){ status('erro', 'Selecione os arquivos primeiro.'); return; }
+  var i = 0, falhas = [];
+  (function prox(){
+    if (i >= fs.length){ $('dp-arq').value = ''; status(falhas.length ? 'erro' : 'ok', falhas.length ? 'Falhou: ' + falhas.join('; ') : fs.length + ' documento(s) enviado(s) ao repositório privado.'); listar(); return; }
+    status('', 'Enviando ' + (i+1) + ' de ' + fs.length + '...');
+    enviarUm(fs[i]).catch(function(e){ falhas.push(e.message); }).then(function(){ i++; prox(); });
+  })();
+});
+var estava = false;
+function atualizar(){
+  var on = adm(); painel.hidden = !on;
+  if (on && !estava){ listar(); if (pediu){ pediu = false; setTimeout(function(){ painel.scrollIntoView({behavior:'smooth', block:'start'}); }, 600); } }
+  estava = on;
+}
+$('dp-adm-link').addEventListener('click', function(){
+  if (adm()){ painel.scrollIntoView({behavior:'smooth', block:'start'}); return; }
+  var b = document.querySelector('[data-vg="login"]'); if (b){ pediu = true; b.click(); }
+});
+var gal = document.querySelector('[data-vg="login"]'); gal = gal ? gal.closest('section') : null;
+if (gal && window.MutationObserver) new MutationObserver(atualizar).observe(gal, {attributes:true, attributeFilter:['class']});
+atualizar();
 })();
 </script>
 </body>
