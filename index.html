@@ -981,6 +981,17 @@ a.nt-capa{display:block}
 .nt-capa{display:block;width:100%;aspect-ratio:16/10;border:0;padding:0;margin:0;cursor:pointer;background:var(--areia);overflow:hidden;position:relative}
 .nt-capa img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .nt-card:hover .nt-capa img{transform:scale(1.04)}
+.nt-clip{grid-column:1/-1;background:#fff;border:var(--anel);border-radius:var(--raio);padding:6px 22px;box-shadow:0 8px 24px rgba(33,24,18,.06)}
+.nt-clip-g{padding:14px 0;border-top:1px solid rgba(33,24,18,.1)}
+.nt-clip-g:first-child{border-top:0}
+.nt-clip-t{margin:0 0 8px;font-size:1rem;line-height:1.35}
+.nt-clip-l{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.nt-clip-r{font-size:.78rem;opacity:.7;margin-right:4px}
+.nt-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(33,24,18,.18);border-radius:99px;padding:4px 11px;font:inherit;font-size:.82rem;line-height:1.3;color:inherit;background:transparent;text-decoration:none;cursor:pointer}
+.nt-chip:hover,.nt-chip:focus-visible{background:rgba(33,24,18,.07);border-color:rgba(33,24,18,.4)}
+.nt-chip small{opacity:.6}
+.nt-clip-adm{display:inline-flex;gap:2px}
+@media (max-width:620px){.nt-clip{padding:4px 14px}}
 .nt-capa-vazia{display:grid;place-items:center;width:100%;height:100%;font-size:2.4rem;color:var(--barro)}
 .nt-corpo{padding:20px 22px 22px;display:flex;flex-direction:column;gap:9px;flex:1}
 .nt-selo{display:inline-flex;align-self:flex-start;align-items:center;gap:7px;font-family:var(--dado);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:5px 10px;border-radius:999px;line-height:1.3}
@@ -4427,6 +4438,46 @@ function aplicarUI(){
   SEC.querySelectorAll('[data-nt]').forEach(function(el){ el.textContent = u(el.getAttribute('data-nt')); });
 }
 
+/* ---------- repercussao na imprensa em bloco compacto ---------- */
+var ASSUNTOS = [
+  {re:/_mineracao_/, id:'mineracao', nome:{pt:'Proposta da UNIPBRAS sobre mineração em terras indígenas', en:'UNIPBRAS proposal on mining in Indigenous lands', es:'Propuesta de UNIPBRAS sobre minería en tierras indígenas', fr:'Proposition de l’UNIPBRAS sur l’exploitation minière en terres autochtones'}},
+  {re:/vagas_indigenas/, id:'cotas', nome:{pt:'Cotas indígenas no concurso da UFMS', en:'Indigenous quotas in the UFMS public exam', es:'Cuotas indígenas en el concurso de la UFMS', fr:'Quotas autochtones au concours de l’UFMS'}},
+  {re:/programa_integrado/, id:'programa', nome:{pt:'Programa Integrado de Políticas para os Povos Indígenas 2027 a 2030', en:'Integrated Program of Policies for Indigenous Peoples 2027 to 2030', es:'Programa Integrado de Políticas para los Pueblos Indígenas 2027 a 2030', fr:'Programme intégré de politiques pour les peuples autochtones 2027 à 2030'}},
+  {re:/./, id:'outras', nome:{pt:'Outras matérias', en:'Other stories', es:'Otras notas', fr:'Autres articles'}}
+];
+function chip(x){
+  var it = x.it, link = urlSegura(it.link), dm = String(it.data || '').split('-'), quando = dm.length === 3 ? dm[2] + '/' + dm[1] : '';
+  var dentro = esc(it.veiculo || tx(it.titulo)) + (quando ? ' <small>' + quando + '</small>' : '');
+  var dica = ' title="' + esc(tx(it.titulo)) + '"';
+  var c = /^https?:/i.test(link)
+    ? '<a class="nt-chip" href="' + esc(link) + '" target="_blank" rel="noopener"' + dica + '>' + dentro + ' ↗</a>'
+    : '<button type="button" class="nt-chip" data-nt-abrir="' + esc(x.k) + '"' + dica + '>' + dentro + '</button>';
+  return c + '<span class="nt-clip-adm nt-so-adm"><button type="button" class="nt-btn nt-btn-ghost nt-btn-mini nt-so-adm" data-nt-editar="' + esc(x.k) + '" title="Editar">✏️</button>' +
+    '<button type="button" class="nt-btn nt-btn-perigo nt-btn-mini nt-so-adm" data-nt-excluir="' + esc(x.k) + '" title="Excluir">✕</button></span>';
+}
+function clipping(mids){
+  if (!mids.length) return '';
+  var grupos = [], porId = {};
+  mids.forEach(function(x){
+    var a = ASSUNTOS.filter(function(s){ return s.re.test(x.k); })[0];
+    if (!porId[a.id]){ porId[a.id] = {a:a, itens:[]}; grupos.push(porId[a.id]); }
+    porId[a.id].itens.push(x);
+  });
+  return '<div class="nt-clip">' + grupos.map(function(g){
+    var linhas = [{r:null, v:g.itens}];
+    if (g.a.id === 'mineracao'){
+      var entrega = function(x){ return /(noticiou|registrou) a entrega/.test((x.it.resumo && x.it.resumo.pt) || ''); };
+      linhas = [
+        {r:{pt:'Noticiaram a entrega:', en:'Reported the handover:', es:'Informaron la entrega:', fr:'Ont annoncé la remise :'}, v:g.itens.filter(entrega)},
+        {r:{pt:'Cobriram a audiência:', en:'Covered the hearing:', es:'Cubrieron la audiencia:', fr:'Ont couvert l’audition :'}, v:g.itens.filter(function(x){ return !entrega(x); })}
+      ];
+    }
+    return '<section class="nt-clip-g"><h3 class="nt-clip-t">📰 ' + esc(tx(g.a.nome)) + '</h3>' + linhas.filter(function(l){ return l.v.length; }).map(function(l){
+      return '<div class="nt-clip-l">' + (l.r ? '<span class="nt-clip-r">' + esc(tx(l.r)) + '</span>' : '') + l.v.map(chip).join('') + '</div>';
+    }).join('') + '</section>';
+  }).join('') + '</div>';
+}
+
 /* ---------- lista de notícias ---------- */
 function render(){
   var todas = lista();
@@ -4437,8 +4488,10 @@ function render(){
       esc(u(f)) + ' <span class="nt-cont">' + cont[f] + '</span></button>';
   }).join('');
   var vis = todas.filter(function(x){ return filtro === 'todos' || x.it.tipo === filtro; });
-  $('nt-grid').innerHTML = vis.map(function(x, i){
-    var it = x.it, capa = urlSegura(it.capa), dest = (i === 0 && vis.length > 2) ? ' nt-destaque' : '';
+  var rels = vis.filter(function(x){ return x.it.tipo !== 'midia'; });
+  var mids = vis.filter(function(x){ return x.it.tipo === 'midia'; });
+  $('nt-grid').innerHTML = rels.map(function(x, i){
+    var it = x.it, capa = urlSegura(it.capa), dest = (i === 0 && (rels.length > 2 || rels.length === 1)) ? ' nt-destaque' : '';
     var ext = (it.tipo === 'midia' && /^https?:/i.test(urlSegura(it.link))) ? urlSegura(it.link) : '';
     return '<article class="nt-card nt-' + it.tipo + dest + '">' +
       (ext ? '<a class="nt-capa" href="' + esc(ext) + '" target="_blank" rel="noopener" aria-label="' + esc(u('ler_midia', {v: it.veiculo || ''})) + '">' : '<button type="button" class="nt-capa" data-nt-abrir="' + esc(x.k) + '" aria-label="' + esc(u('ler')) + '">') +
@@ -4454,7 +4507,7 @@ function render(){
           '<button type="button" class="nt-btn nt-btn-perigo nt-btn-mini nt-so-adm" data-nt-excluir="' + esc(x.k) + '">✕ Excluir</button>' +
         '</div>' +
       '</div></article>';
-  }).join('');
+  }).join('') + clipping(mids);
   var vazio = $('nt-vazio'); vazio.textContent = u('vazio'); vazio.hidden = vis.length > 0;
 }
 
